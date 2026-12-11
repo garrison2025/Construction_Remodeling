@@ -1,3 +1,13 @@
-# Construction & Remodeling / Build Studio
+# BUILD / STUDIO — Construction & Remodeling
 
-Development repository for the V1.8 construction calculator plan. Owner authorized development on 2026-12-12 despite incomplete commercial evidence. Design remains a candidate. Do not publish or index incomplete tools. No paid API, database, ads or remote project storage. Build and release evidence must be recorded separately.
+A browser-first construction material planning website being implemented against the V1.8 handoff. **Development preview, not production approved.**
+
+## Run
+
+Node.js 22+, no runtime packages.
+
+    npm run check
+    npm run build
+    python -m http.server 8000 --directory dist
+
+47 candidate routes plus a 404. Build output: dist. No API, backend, analytics or ads. All preview pages use noindex, and the Cloudflare Pages headers enforce a restrictive CSP. See [implementation status](docs/BUILD-STATUS.md) for unresolved functionality and release conditions.

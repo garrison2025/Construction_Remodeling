@@ -1,0 +1,42 @@
+import {catalog} from './engine.mjs';
+const $=s=>document.querySelector(s);
+const make=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const fmt=(v,unit)=>unit==='USD'?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v):new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(v);
+const KEY='build-studio-project-v1';
+function read(){try{let d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.version===1&&Array.isArray(d.items)&&Array.isArray(d.rooms))return d}catch{}return {version:1,name:'My renovation',rooms:[],items:[]}}
+function write(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function safeCsv(x){let s=String(x);if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csv(rows){return rows.map(r=>r.map(safeCsv).join(',')).join('\r\n')}
+function download(name,body,type){let url=URL.createObjectURL(new Blob([body],{type}));let a=make('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const S='http://www.w3.org/2000/svg';
+function svg(tag,attrs={},text){let n=document.createElementNS(S,tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n}
+function draw(r,t){let box=$('#drawing');box.replaceChildren();if(r.cuts){for(let [i,b] of r.cuts.entries()){let row=make('div',undefined,'cut-row');row.append(make('small','Stock '+(i+1)+' · '+fmt(b.length,'')+' in · remaining '+fmt(b.left,'')+' in'));let s=svg('svg',{viewBox:'0 0 300 26',role:'img','aria-label':'Stock '+(i+1)+' cut lengths '+b.cuts.join(', ')+' inches'});s.append(svg('rect',{x:0,y:0,width:300,height:26,fill:'#cdd6cb'}));let at=0;for(let [j,p] of b.cuts.entries()){let w=p/b.length*300;s.append(svg('rect',{x:at,y:0,width:w,height:26,fill:j%2?'#397e70':'#155d50',stroke:'#fffefa','stroke-width':1}));if(w>28)s.append(svg('text',{x:at+w/2,y:17,'text-anchor':'middle','font-size':10,fill:'white'},fmt(p,'')+' in'));at+=w}row.append(s);box.append(row)}box.append(make('p','Green = cut pieces. Remaining area includes kerf and offcut.'));return}
+ let d=r.diagram;if(!d){box.append(make('p','Use the calculation method and result table to review this estimate.'));return}
+ let s=svg('svg',{viewBox:'0 0 340 260',role:'img','aria-label':'Measurement diagram, '+d.length+' by '+d.width+' feet'}),scale=Math.min(245/Math.max(d.length,0.01),150/Math.max(d.width,0.01)),w=d.length*scale,h=d.width*scale,x=(340-w)/2,y=(260-h)/2;
+ if(d.type==='gable')s.append(svg('path',{d:'M'+x+' '+(y+h)+' L'+(x+w/2)+' '+y+' L'+(x+w)+' '+(y+h)+'Z',fill:'#dce9df',stroke:'#155d50','stroke-width':3}));
+ else s.append(svg('rect',{x,y,width:w,height:h,fill:'#fffefa',stroke:'#155d50','stroke-width':3}));
+ if(d.type==='grid'&&d.x*d.y<=1000){for(let i=1;i<d.x;i++)s.append(svg('line',{x1:x+w*i/d.x,y1:y,x2:x+w*i/d.x,y2:y+h,stroke:'#7caaa0'}));for(let i=1;i<d.y;i++)s.append(svg('line',{x1:x,y1:y+h*i/d.y,x2:x+w,y2:y+h*i/d.y,stroke:'#7caaa0'}))}
+ if(d.type==='lights'){for(let i=0;i<d.x;i++)for(let j=0;j<d.y;j++)s.append(svg('circle',{cx:x+w*(i+.5)/d.x,cy:y+h*(j+.5)/d.y,r:5,fill:'#b45d2b'}))}
+ s.append(svg('text',{x:170,y:y-12,'text-anchor':'middle',fill:'#155d50','font-size':12},fmt(d.length,'')+' ft'));s.append(svg('text',{x:170,y:y+h+22,'text-anchor':'middle',fill:'#155d50','font-size':12},fmt(d.width,'')+' ft'+(d.opening?' · opening '+d.opening+' ft':'')));box.append(s);
+ if(d.type==='grid')box.append(make('p','Cell count diagram; not a precise cut layout.'));
+}
+const slug=document.body.dataset.tool;
+if(slug){const t=catalog.find(x=>x.slug===slug),form=$('#calculator'),results=$('#results'),note=$('#result-note'),save=$('#save-result'),dl=$('#download-result');let current=null,inputs=null;
+ function showFields(){let v=Object.fromEntries(new FormData(form)),allowed=null;
+ if(slug==='linear-feet-calculator'){allowed={room:['length','width','opening','waste'],runs:['runs','opening','waste'],area:['area','width','waste'],reverse:['length','width'],cut:['runs','stock','kerf','price'],cost:['length','price','waste']}[v.mode];if(allowed)allowed=['mode',...allowed]}
+ if(slug==='home-addition-cost-calculator'){allowed=['kind','mode','l','w','floors','extra','tax','cont',...(v.mode==='items'?['materials','labor','design']:['low','mid','high'])]}
+ for(let f of form.querySelectorAll('[data-field]'))f.hidden=!!allowed&&!allowed.includes(f.dataset.field);
+ }
+ function calc(){showFields();inputs=Object.fromEntries(new FormData(form));results.replaceChildren();$('#notice').textContent='';try{let r=t.run(inputs);if(r.rows.some(x=>!Number.isFinite(x.value)||x.value<0))throw Error('Result is outside the supported range.');current=r;let first=r.rows[0];results.append(make('div',fmt(first.value,first.unit)+(first.unit&&first.unit!=='USD'?' '+first.unit:''),'result-main'),make('div',first.label,'result-label'));let list=make('dl',undefined,'result-list');for(let x of r.rows.slice(1)){let row=make('div');row.append(make('dt',x.label),make('dd',fmt(x.value,x.unit)+(x.unit&&x.unit!=='USD'?' '+x.unit:'')));list.append(row)}results.append(list);note.textContent=r.note||'Estimate from the entered parameters. Verify actual material specifications.';draw(r,t);save.disabled=false;dl.disabled=false}catch(err){current=null;results.append(make('p',err.message,'error'));note.textContent='';$('#drawing').replaceChildren(make('p','Enter valid dimensions to calculate.'));save.disabled=true;dl.disabled=true}}
+ form.addEventListener('input',calc);form.addEventListener('submit',e=>{e.preventDefault();calc()});form.addEventListener('reset',()=>queueMicrotask(calc));
+ save.addEventListener('click',()=>{if(!current)return;try{let d=read();if(d.items.length>=1000)throw Error('Project is full. Export before removing snapshots.');d.items.push({id:crypto.randomUUID(),tool:slug,title:t.title,inputs,rows:current.rows,cuts:current.cuts||null,created:new Date().toISOString()});write(d);$('#notice').textContent='Saved locally in Project Studio.'}catch(e){$('#notice').textContent='Could not save: '+e.message}});
+ dl.addEventListener('click',()=>{if(current)download(slug+'.csv',csv([['Quantity','Value','Unit'],...current.rows.map(r=>[r.label,r.value,r.unit])]),'text/csv;charset=utf-8')});$('#print-result').addEventListener('click',()=>window.print());calc();
+}
+if($('#search-tools'))$('#search-tools').addEventListener('input',e=>{let q=e.target.value.toLowerCase().trim();for(let a of document.querySelectorAll('#tools .tool-link'))a.hidden=!a.textContent.toLowerCase().includes(q);for(let s of document.querySelectorAll('#tools .catalog-section'))s.hidden=!s.querySelector('.tool-link:not([hidden])')});
+if(document.body.dataset.project){let d=read();const name=$('#project-name'),room=$('#room-name'),status=$('#project-status');name.value=d.name||'My renovation';
+ function persist(){try{write(d);status.textContent='Saved in this browser.';return true}catch(e){status.textContent='Storage failed. Export a backup before closing this page.';return false}}
+ function render(){let rooms=$('#rooms'),items=$('#project-items');rooms.replaceChildren();items.replaceChildren();if(!d.rooms.length)rooms.append(make('p','No rooms yet.'));for(let r of d.rooms)rooms.append(make('p',r.name));if(!d.items.length){let p=make('p','No calculations saved. '),a=make('a','Open a calculator');a.href='/';p.append(a);items.append(p)}for(let item of d.items){let sec=make('article',undefined,'project-item'),remove=make('button','Remove snapshot'),a=make('a',item.title);a.href='/'+item.tool+'/';sec.append(a,make('p',item.rows.map(r=>r.label+': '+fmt(r.value,r.unit)+' '+r.unit).join(' · ')),remove);remove.addEventListener('click',()=>{d.items=d.items.filter(x=>x.id!==item.id);persist();render()});items.append(sec)}}
+ name.addEventListener('change',()=>{d.name=name.value.trim().slice(0,100)||'My renovation';persist()});
+ $('#add-room').addEventListener('click',()=>{let n=room.value.trim();if(!n||d.rooms.length>=100)return;d.rooms.push({id:crypto.randomUUID(),name:n.slice(0,100)});persist();render()});
+ $('#export-project').addEventListener('click',()=>download('renovation-project.json',JSON.stringify(d,null,2),'application/json'));$('#export-project-csv').addEventListener('click',()=>download('renovation-project.csv',csv([['Tool','Quantity','Value','Unit'],...d.items.flatMap(i=>i.rows.map(r=>[i.title,r.label,r.value,r.unit]))]),'text/csv;charset=utf-8'));render();
+}
