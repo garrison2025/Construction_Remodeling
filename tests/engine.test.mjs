@@ -21,3 +21,7 @@ test('flooring exact package boundary',()=>assert.equal(run('laminate-flooring-c
 test('roofing measured slope not multiplied twice',()=>assert.equal(run('roofing-calculator',{area:120,pitch:6,mode:'slope'}).rows[0].value,120));
 test('invalid deduction rejected',()=>assert.throws(()=>run('square-footage-calculator',{l:2,w:2,open:5})));
 test('zero package coverage rejected',()=>assert.throws(()=>run('sod-calculator',{cover:0})));
+
+test("mixed finite existing stock and purchases",()=>{let q=cutPlan([60,60,34,34],[{length:96,price:0,count:1,existing:true},{length:96,price:10,count:null},{length:120,price:13,count:null}],.125);assert.equal(q.cost,10);assert.equal(q.purchased,1);assert.equal(q.bins.length,2);assert.ok(q.optimal)});
+test("inventory is immutable",()=>{let s=[{length:96,price:0,count:1,existing:true},{length:96,price:10,count:null}];cutPlan([60,60],s,0);assert.equal(s[0].count,1)});
+test("linear feet cut mode mixed inventory example",()=>{let r=run("linear-feet-calculator",{mode:"cut"});assert.equal(r.rows.find(r=>r.label==="New purchase cost").value,10)});
