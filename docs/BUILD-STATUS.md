@@ -11,3 +11,6 @@
 Linear Feet cut mode supports mixed stock sizes, finite existing stock, purchase options and three objectives. Exhaustive search is limited to 12 cuts and 200,000 states; heuristic plans never claim optimality. This does not implement persistent inventory or dimensional material compatibility.
 
 Project Studio now stores a versioned room model and snapshots in one local IndexedDB object store, supports explicit dimension application to compatible tools, and flags saved snapshots stale after a room revision changes. This is not complete material/SKU reservation or automatic project-wide recalculation. Browser persistence and concurrent-tab tests remain pending.
+
+## UI V2 hybrid implementation candidate
+Owner accepted recommended direction (Architectural Studio main visual, engineering cut workspace, mobile task flow). This change keeps all calculation engine and project storage code and routes; adds a homepage room measurement, structured cut and stock inputs, priority result selection and mobile result dock. Design review and actual deployed browser evidence are separate from code acceptance; this is not a claim of completed all professional features or independent Design Lock.
