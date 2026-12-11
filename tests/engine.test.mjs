@@ -25,3 +25,9 @@ test('zero package coverage rejected',()=>assert.throws(()=>run('sod-calculator'
 test("mixed finite existing stock and purchases",()=>{let q=cutPlan([60,60,34,34],[{length:96,price:0,count:1,existing:true},{length:96,price:10,count:null},{length:120,price:13,count:null}],.125);assert.equal(q.cost,10);assert.equal(q.purchased,1);assert.equal(q.bins.length,2);assert.ok(q.optimal)});
 test("inventory is immutable",()=>{let s=[{length:96,price:0,count:1,existing:true},{length:96,price:10,count:null}];cutPlan([60,60],s,0);assert.equal(s[0].count,1)});
 test("linear feet cut mode mixed inventory example",()=>{let r=run("linear-feet-calculator",{mode:"cut"});assert.equal(r.rows.find(r=>r.label==="New purchase cost").value,10)});
+
+import {roomGeometry,roomValues,isStale,validateImport,emptyProject} from '../src/project.mjs';
+test('shared rectangular room dimensions',()=>{let r={length:16,width:12,height:8,doorLength:3,openingArea:30};let g=roomGeometry(r);assert.equal(g.floorArea,192);assert.equal(g.netWallArea,418);assert.equal(g.netTrim,53);assert.equal(roomValues('interior-painting-cost-calculator',r).open,30)});
+test('stale snapshot after geometry revision',()=>{assert.ok(isStale({roomId:'r',roomRevision:1},[{id:'r',revision:2}]));assert.equal(isStale({roomId:'r',roomRevision:2},[{id:'r',revision:2}]),false)});
+test('invalid room geometry',()=>assert.throws(()=>roomGeometry({length:2,width:2,height:2,doorLength:9,openingArea:0})));
+test('project import version validation',()=>{assert.equal(validateImport(emptyProject()).version,2);assert.throws(()=>validateImport({version:1}))});
