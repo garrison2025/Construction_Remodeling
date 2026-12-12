@@ -66,7 +66,7 @@ export const intentSections = {
   "drop-ceiling-calculator": [
     [
       "Ceiling tile and grid calculator scope",
-      "Calculate rectangular tile positions and perimeter trim. A complete suspended ceiling grid or T-bar order also needs main tees, cross tees, suspension hardware and product-specific requirements, which this tool does not size."
+      "Calculate rectangular tile positions and perimeter trim, or select the supported exact-bay system mode for estimated main beams, tees, molding and hanger hardware. Other ceiling systems and structural suspension requirements need product-specific design."
     ]
   ],
   "interior-painting-cost-calculator": [
@@ -367,7 +367,7 @@ const remainingIntentSections = {
     ],
     [
       "Siding cost per square foot and replacement scope",
-      "Material cost is packages multiplied by entered package price. For a material-only unit estimate, divide the result by net wall area. Installed or replacement costs require separate removal, labor, accessory and disposal quotes; do not interpret the material total as an installed price."
+      "Material cost is packages multiplied by entered package price. Optional measured accessories can be included using actual coverage and prices. Divide the selected material subtotal by net wall area for a material-only estimate. Installed or replacement costs also require labor, removal and disposal quotes; do not interpret the material total as an installed price."
     ]
   ],
   "drop-ceiling-calculator": [
