@@ -308,3 +308,272 @@ export const methodReferences = {
     ]
   ]
 };
+
+const remainingIntentSections = {
+  "gravel-calculator": [
+    [
+      "How many cubic yards in a ton of rock?",
+      "Divide one short ton by the supplier's loose bulk density in short tons per cubic yard. At 1.4 short tons/yd³, one ton occupies about 0.714 yd³. For #57 stone, crush and run or decomposed granite, enter actual density rather than assuming one universal value. Driveway installation costs also need excavation, delivery and labor quotes."
+    ]
+  ],
+  "concrete-slab-calculator": [
+    [
+      "Concrete bags per cubic yard and bag yield",
+      "Select known volume in cubic yards, enter 1, set allowance to zero and enter the mixed yield printed on your bag. At a labeled yield of 0.60 ft³, one bag provides 0.02222 yd³ and 45 bags provide one cubic yard. At 0.45 ft³, one bag provides 0.01667 yd³ and 60 bags provide one cubic yard. A 90 lb bag is not assigned a universal yield: read its label."
+    ],
+    [
+      "How many cubic feet in an 80 lb or 60 lb bag of concrete?",
+      "The bag's weight is not its mixed yield. Check the particular product data and enter that yield. The bag-count result uses 27 ft³ per cubic yard and rounds upward after any allowance."
+    ]
+  ],
+  "fence-cost-calculator": [
+    [
+      "Cost to replace a fence and gate options",
+      "Enter independent panel-style runs excluding gate openings; add replacement labor and removal rates separately. This is not a chain-link roll or concrete fence specification. For a deer fence with vehicle gates, the generic panel model may not match the product system."
+    ]
+  ],
+  "deck-cost-calculator": [
+    [
+      "Deck cost calculator with labor",
+      "Use an installed rate that includes the labor and material scope you intend to compare. At 200 ft² and an entered $30/ft², the direct base is $6,000. Lumber-only or labor-only quotes can be modeled by entering that rate, but the tool does not calculate board, joist, fastener or footing quantities. Covered decks need separately scoped roof and structural quotes."
+    ],
+    [
+      "Average deck price versus a project estimate",
+      "No live average deck price is fetched. Pressure-treated lumber, hardwood, composite, railing, removal and site conditions affect quotes. Compare the same scope and measured area."
+    ]
+  ],
+  "blown-in-insulation-calculator": [
+    [
+      "Attic blown-in insulation cost calculator",
+      "Enter measured attic area, product-specific coverage and minimum bags from the same label row. Material cost is required bags times price per bag. Add installer, equipment and removal quotes outside this material calculation; the tool does not estimate current installation rates or select an R-value."
+    ]
+  ],
+  "trim-calculator": [
+    [
+      "Baseboard, door casing and window trim",
+      "Use room perimeter mode for continuous base molding. For door or window casing, measure each required finished cut separately and enter the explicit stock cut list. Include your own joint allowances. Installation labor and miter geometry are not calculated."
+    ]
+  ],
+  "insulation-calculator": [
+    [
+      "Batt insulation and foam board package quantities",
+      "Enter net measured wall or floor area, labeled package coverage and allowance. A 100 ft² region with 20 ft²/package needs five packages before waste. This is a material-area estimate, not a cavity-by-cavity cutting layout or R-value design."
+    ]
+  ],
+  "siding-calculator": [
+    [
+      "What is a square in siding?",
+      "A siding square is 100 square feet of coverage. Check the package's effective coverage after overlap. A box count depends on the labeled coverage, not a universal number of pieces. For board-and-batten, fiber cement or metal siding, area mode does not determine individual trim or board layout."
+    ],
+    [
+      "Siding cost per square foot and replacement scope",
+      "Material cost is packages multiplied by entered package price. For a material-only unit estimate, divide the result by net wall area. Installed or replacement costs require separate removal, labor, accessory and disposal quotes; do not interpret the material total as an installed price."
+    ]
+  ],
+  "drop-ceiling-calculator": [
+    [
+      "Ceiling tile calculator versus a suspended ceiling grid calculator",
+      "Tile layout shows actual rectangular panel positions, full tiles and border cuts. A complete T-bar ceiling needs compatible main beams, cross tees, wall molding, hanger wires and manufacturer requirements. This tool does not size or order the suspension system."
+    ]
+  ],
+  "cubic-yards-calculator": [
+    [
+      "How to calculate cubic yards from feet and inches",
+      "Multiply length × width × depth in feet, then divide by 27. If depth is in inches, divide it by 12 first. A 9 × 12 ft rectangle at 3 in depth contains 27 ft³ or exactly one cubic yard. Volume alone does not determine weight."
+    ]
+  ],
+  "hardwood-flooring-calculator": [
+    [
+      "Wood flooring calculator: area versus board layout",
+      "Use labeled package coverage for mixed-length boards. Fixed-size mode computes rectangular positions, direction and edge cuts only; it is not a random-length hardwood nesting model. Confirm moisture, acclimation and installation instructions independently."
+    ]
+  ],
+  "metal-roofing-calculator": [
+    [
+      "Metal roof panel calculator for measured slopes",
+      "Divide the measured eave length in inches by effective panel coverage width and round up separately per plane. A 24 ft eave and 36 in coverage gives eight panels. Measure actual slope length, not horizontal run; end laps and trim are excluded."
+    ]
+  ],
+  "soffit-fascia-calculator": [
+    [
+      "Soffit and fascia measurements",
+      "Soffit is the underside of the eave; fascia is the edge face. Enter measured eave lengths and panel cut depth, and use the diagram and material grouping for compatible stock. Fascia and channel lengths are not complete installed-price estimates."
+    ]
+  ],
+  "exterior-paint-calculator": [
+    [
+      "How many gallons of paint for a house exterior?",
+      "Measure wall surfaces and gables separately; subtract non-overlapping openings. Multiply net area by coats, divide by the product coverage per gallon, and round each product to its container size. A 1,500 ft² floor area is not exterior wall area."
+    ],
+    [
+      "Exterior painting cost estimator scope",
+      "The material order covers finish and primer containers. Surface preparation, access equipment, repairs, lead-safe work where applicable and labor must be quoted separately. Coverage depends on product and surface."
+    ]
+  ],
+  "recessed-lighting-calculator": [
+    [
+      "Recessed lighting spacing calculator versus light output",
+      "Enter a chosen row and column count. A 12 ft axis with three fixtures has 4 ft center spacing and 2 ft edge offsets. The tool does not determine the number of fixtures from lumens, beam angle, target illuminance or electrical requirements."
+    ]
+  ],
+  "lap-siding-calculator": [
+    [
+      "Clapboard siding calculator",
+      "Enter actual exposed course height, not nominal board width. A 96 in wall height with 6 in exposure has 16 courses before openings. Measure openings from the lower-left corner and check minimum cut length and manufacturer's seam rules."
+    ]
+  ],
+  "gutter-installation-cost-calculator": [
+    [
+      "Eavestrough installation and gutter replacement cost",
+      "Enter measured gutter and downspout lengths separately, including removal only when excluded from the installed rates. For vinyl or metal gutter quotes, use rates for that product and scope. No drainage sizing or national average prices are supplied."
+    ]
+  ],
+  "interior-painting-cost-calculator": [
+    [
+      "Cost to paint a bedroom or ceiling",
+      "For a 12 × 10 ft bedroom with 8 ft walls, gross wall area is 352 ft² before openings. The optional ceiling adds 120 ft² if using the same products. For ceiling-only work, use the exterior paint tool as a flat-surface material estimate or obtain a separate labor quote; this room model includes walls."
+    ],
+    [
+      "Apartment and house repainting cost",
+      "Measure rooms separately rather than substituting whole-house floor area for paintable wall area. Enter quote-specific labor and product rates. Different paint products and scopes require separate estimates."
+    ]
+  ],
+  "stucco-calculator": [
+    [
+      "Stucco cost per square foot and re-stucco estimates",
+      "The material tool calculates mixed volume, labeled bag yield and bag cost. For 120 ft² at 0.5 in, net volume is 5 ft³. It does not estimate substrate repair, removal, lath, scaffolding or installed labor. Obtain a scope-specific quote for a complete re-stucco job."
+    ]
+  ],
+  "countertop-calculator": [
+    [
+      "Quartz countertop cost estimator",
+      "Measure gross and net areas and choose the supplier billing basis. Edge finishing can be separately priced when excluded from the quote. The tool does not determine slab nesting, fabrication yield or seam placement."
+    ]
+  ],
+  "mulch-calculator": [
+    [
+      "How many cubic feet of mulch in a bag?",
+      "Use the printed bag volume; it varies by product. A 2 ft³ bag provides 1/13.5 cubic yard. A 54 ft³ bed requires 27 such bags before allowance. For rubber mulch, use its own volume label and supplier price."
+    ]
+  ],
+  "square-footage-calculator": [
+    [
+      "Feet to square feet calculator",
+      "A length in feet cannot be converted to area without another dimension. Multiply perpendicular length and width in feet. For a wall, use wall width and height; subtract measured openings. For a floor, use measured floor dimensions."
+    ]
+  ],
+  "paver-calculator": [
+    [
+      "Online paving and flagging quantities",
+      "Use this layout for fixed rectangular pavers or paving slabs. Irregular flagstone shapes need a different model. For joint sand, follow the selected product's coverage and use the polymeric sand tool rather than treating base aggregate as joint sand."
+    ]
+  ],
+  "gable-area-calculator": [
+    [
+      "Gable end siding area calculator",
+      "A triangular gable with 24 ft base and 8 ft rise has 96 ft² gross area. Subtract measured openings, then enter the result as additional gable area in the siding calculator. Do not use the sloped roof length as vertical rise."
+    ]
+  ],
+  "garage-conversion-cost-calculator": [
+    [
+      "Garage conversion price and scope",
+      "Use entered rate scenarios for actual conversion work, not a live national average. Insulation, ventilation, egress, plumbing and permits must be separately scoped when not included in the installed rate."
+    ]
+  ],
+  "grout-calculator": [
+    [
+      "How much grout per square foot?",
+      "There is no universal amount: tile face dimensions, joint width and depth determine joint volume. Enter the product's mixed yield rather than substituting bag weight. The model approximates a repeating rectangular grid."
+    ]
+  ],
+  "sod-calculator": [
+    [
+      "How many pieces of sod in a pallet?",
+      "Pallet square footage and piece counts vary. Enter the labeled roll or pallet coverage and calculate packages; the tool does not determine pieces per pallet without supplier data."
+    ]
+  ],
+  "polymeric-sand-calculator": [
+    [
+      "Polymeric sand coverage per bag",
+      "Use the label row for your paver size and joint width/depth. A 200 ft² area at a labeled 50 ft²/bag requires four bags before allowance. Different joint profiles may require separate estimates."
+    ]
+  ],
+  "laminate-flooring-calculator": [
+    [
+      "Laminate floor calculator for boxes",
+      "Divide allowance-adjusted area by labeled coverage per box and round upward, or use fixed-plank layout for a conservative count of cut positions. Check actual plank width, expansion gap and manufacturer rules."
+    ]
+  ],
+  "roofing-calculator": [
+    [
+      "Shingle square calculator",
+      "One roofing square is 100 ft² of actual roof surface, not projected floor area. A 1,200 ft² measured roof is 12 squares before allowance. Enter actual package coverage; a square does not imply a fixed bundle count."
+    ]
+  ]
+};
+for(const [slug,sections] of Object.entries(remainingIntentSections)) (intentSections[slug]??=[]).push(...sections);
+Object.assign(methodReferences,{
+  "concrete-slab-calculator": [
+    [
+      "QUIKRETE — Concrete Mix 1101",
+      "https://www.quikrete.com/productlines/concretemixpro.asp",
+      "Manufacturer product information and package sizes; use the actual product's yield."
+    ]
+  ],
+  "blown-in-insulation-calculator": [
+    [
+      "U.S. DOE — Blown Insulation in Existing Attics",
+      "https://bsesc.energy.gov/energy-basics/blown-insulation-existing-attics",
+      "Attic application context; not a bag count or building-code approval."
+    ]
+  ],
+  "insulation-calculator": [
+    [
+      "U.S. DOE — Types of Insulation",
+      "https://bsesc.energy.gov/energy-basics/types-insulation",
+      "Insulation type and application context."
+    ]
+  ],
+  "exterior-paint-calculator": [
+    [
+      "U.S. EPA — Renovation, Repair and Painting: Consumers",
+      "https://www.epa.gov/lead/renovation-repair-and-painting-rrp-program-consumers",
+      "Lead-safe renovation considerations for older U.S. homes."
+    ]
+  ],
+  "interior-painting-cost-calculator": [
+    [
+      "U.S. EPA — Lead-Safe Renovations for DIYers",
+      "https://www.epa.gov/lead/lead-safe-renovations-diyers",
+      "Safety guidance for potentially lead-containing painted surfaces."
+    ]
+  ],
+  "paver-calculator": [
+    [
+      "CMHA — Construction of Interlocking Concrete Pavements",
+      "https://www.cmha.org/resource/pav-tec-002/",
+      "Installation context; our rectangular quantity estimate is not a site specification."
+    ]
+  ],
+  "polymeric-sand-calculator": [
+    [
+      "CMHA — Cleaning, Sealing and Joint Sand Stabilization",
+      "https://www.cmha.org/resource/pav-tec-005/",
+      "Joint sand context; use product-specific coverage."
+    ]
+  ],
+  "mulch-calculator": [
+    [
+      "University of Minnesota Extension — Mulching for Soil and Garden Health",
+      "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health",
+      "Garden mulch selection and application considerations."
+    ]
+  ],
+  "hardwood-flooring-calculator": [
+    [
+      "NWFA — Problem Prevention",
+      "https://woodfloors.org/problem-prevention/",
+      "Wood flooring care and prevention context; follow product installation instructions."
+    ]
+  ]
+});

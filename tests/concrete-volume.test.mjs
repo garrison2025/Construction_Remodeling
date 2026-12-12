@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog} from '../src/engine.mjs';
+const t=catalog.find(t=>t.slug==='concrete-slab-calculator');
+const run=patch=>t.run({...Object.fromEntries(t.fields.map(f=>[f.id,f.value])),...patch});
+const val=(r,k)=>r.rows.find(x=>x.label===k)?.value;
+test('one known cubic yard uses labeled yield and ignores dimensions',()=>{let r=run({regionMode:'volume',volumeYards:1,l:'',w:'',depth:'',waste:0,yield:.6});assert.equal(val(r,'Bags'),45);assert.equal(val(r,'Cubic feet per bag'),.6);assert.equal(val(r,'Cubic yards per bag'),.6/27);assert.equal(r.materials[0].quantity,45)});
+test('known volume with .45 ft³ yield and allowance',()=>{let r=run({regionMode:'volume',volumeYards:1,waste:10,yield:.45});assert.equal(val(r,'Bags'),66)});
+test('known volume ready mix does not purchase bags',()=>{let r=run({regionMode:'volume',volumeYards:1.2,waste:0,step:.5,orderMode:'ready',readyPrice:150});assert.equal(val(r,'Ready-mix order'),1.5);assert.equal(r.materials[0].unit,'yd³');assert.equal(r.materials[0].cost,225)});
+test('negative known volume and unknown mode reject',()=>{assert.throws(()=>run({regionMode:'volume',volumeYards:-1}));assert.throws(()=>run({regionMode:'x'}))});
