@@ -407,7 +407,7 @@ const remainingIntentSections = {
     ],
     [
       "Exterior painting cost estimator scope",
-      "The material order covers finish and primer containers. Surface preparation, access equipment, repairs, lead-safe work where applicable and labor must be quoted separately. Coverage depends on product and surface."
+      "Materials mode covers finish and primer containers. Installed mode adds entered labor and separate preparation/access costs. Repairs and lead-safe work where applicable require scope-specific quotes. Coverage depends on product and surface."
     ]
   ],
   "recessed-lighting-calculator": [

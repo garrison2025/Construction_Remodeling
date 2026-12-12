@@ -1,3 +1,11 @@
+export const fieldGroups=[['setup','Calculation setup'],['measure','Measurements'],['product','Product & layout'],['cost','Prices & allowances']];
+export function fieldGroup(f){
+ if(f.type==='select'&&(/mode|scope|basis$/i.test(f.id)||['kind','bill','rateUnit'].includes(f.id)))return 'setup';
+ if(/USD/i.test(f.unit)||/price|cost|rate$/i.test(f.id)||['material','materials','labor','remove','pad','extra','tax','cont','overhead','compareQuote','low','mid','high','site','foundation','structure','mep','finishes','design','panel','post','dr','waste','accessoryWaste','stepLabor','stepRemoval'].includes(f.id))return 'cost';
+ if(['l','w','length','width','area','height','depth','open','opening','runs','edges','regions','shapeRows','batchRows','knownArea','addedArea','floorArea','volumeYards','shapeC','floors','steps','stairWidth','tread','riser','nose','gable','pitch','d','trimCuts','boardThickness','boardQty','edgeSpecs','openings','wrapArea','outsideLength','insideLength','ridgeLength','starterLength','trimLength','edgeLength'].includes(f.id))return 'measure';
+ return 'product';
+}
+export function orderedFields(t){return fieldGroups.flatMap(([key])=>t.fields.filter(f=>fieldGroup(f)===key))}
 // Keep initial static HTML and interactive controls in agreement.
 export function visibleFields(t,v){let slug=t.slug,allowed=null;
  if(slug==='linear-feet-calculator'){allowed={room:['length','width','opening','waste'],runs:['runs','opening','waste'],area:['area','width','waste'],reverse:['length','width'],cut:['runs','stockOptions','kerf','objective'],cost:['length','price','waste'],board:['length','width','boardThickness','boardQty','price'],batch:['batchRows','opening','waste','price']}[v.mode];if(allowed)allowed=['mode',...(v.mode==='cut'?['sku']:[]),...allowed]}
@@ -18,7 +26,7 @@ export function visibleFields(t,v){let slug=t.slug,allowed=null;
  if(slug==='soffit-fascia-calculator')allowed=[...allowed,'soffitScope',...(v.soffitScope==='system'?['fasciaCover','fasciaPrice','channelCover','channelPrice','accessoryWaste']:[])];
  if(slug==='exterior-paint-calculator'&&v.paintScope!=='installed')allowed=allowed.filter(id=>!['paintLabor','prepCost','paintExtra'].includes(id));
  const structured=t.fields.some(f=>f.id==='regions')?'regions':slug==='soffit-fascia-calculator'?'edgeSpecs':slug==='lap-siding-calculator'?'openings':null;
- return t.fields.filter(f=>(!allowed||allowed.includes(f.id))&&f.id!==structured&&!(slug==='linear-feet-calculator'&&v.mode==='cut'&&['runs','stockOptions'].includes(f.id))).map(f=>f.id);
+ return orderedFields(t).filter(f=>(!allowed||allowed.includes(f.id))&&!['shapeRows','batchRows'].includes(f.id)&&f.id!==structured&&!(slug==='linear-feet-calculator'&&v.mode==='cut'&&['runs','stockOptions'].includes(f.id))).map(f=>f.id);
 }
 export const requiredField=id=>!['sku','primerSku','postSku','gateSku'].includes(id);
 export function primaryResult(t,r,inputs){let slug=t.slug;let primary=r.rows[0];if(r.cuts&&(inputs.mode==='cut'||inputs.trimMode==='cuts'))primary=r.rows.find(x=>x.label==='New purchase cost')||primary;else if(t.layout==='estimate')primary=r.rows.find(x=>/^(Total|Estimated total|Mid estimate|Estimated cost)$/i.test(x.label))||primary;else if(t.layout==='layout')primary=r.rows.find(x=>/^(Purchase pavers|Purchase tiles|Fixture count|Stock boards|Estimated cost)$/i.test(x.label))||primary;else if(t.layout==='proc')primary=r.rows.find(x=>/^(Purchase units|Purchase packages|Required bags|Bags|Stock panels|Panels|Ready-mix order|Finish paint)$/i.test(x.label))||primary;if(slug==='concrete-slab-calculator'&&inputs.orderMode==='ready')primary=r.rows.find(x=>x.label==='Ready-mix order')||primary;if(slug==='mulch-calculator'&&inputs.orderMode==='bulk')primary=r.rows.find(x=>x.label==='Bulk order')||primary;if(slug==='exterior-paint-calculator'&&inputs.paintScope==='installed')primary=r.rows.find(x=>x.label==='Estimated total')||primary;if(slug==='gravel-calculator')primary=r.rows.find(x=>x.label==='Selected order quantity')||primary;return primary;}
