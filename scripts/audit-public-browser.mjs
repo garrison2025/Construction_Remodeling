@@ -8,6 +8,8 @@ let build=null,buildError=null;
 try{let r=await fetch(origin+'/build-info.json',{signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-store'});if(r.ok)build=await r.json();else buildError='HTTP '+r.status}catch(e){buildError=e.message}
 const paths=Object.keys(pageSEO),tools=new Set(catalog.map(t=>'/'+t.slug+'/'));
 const results=[],failures=[];
+const soffitPath='/soffit-fascia-calculator/';
+const visualPaths=new Set(['/', '/linear-feet-calculator/', '/project/', soffitPath]);
 let browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
 await mkdir('public-audit',{recursive:true});
 async function inspect(path,width){
@@ -24,7 +26,7 @@ async function inspect(path,width){
   if(tools.has(path))await page.locator('.result-main').waitFor({timeout:5000});
   await page.waitForTimeout(250);
   Object.assign(r,await page.evaluate(()=>{let n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource');return {title:document.title,h1:document.querySelectorAll('h1').length,lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth>innerWidth+1,metaRobots:document.querySelector('meta[name=robots]')?.content||null,calculatorErrors:document.querySelectorAll('#results .error').length,ttfbMs:Math.round(n.responseStart),loadMs:Math.round(n.loadEventEnd),lcpMs:window.__auditPerf.lcp===null?null:Math.round(window.__auditPerf.lcp),observedCls:window.__auditPerf.cls,transferredBytes:n.transferSize+resources.reduce((s,e)=>s+e.transferSize,0),resources:resources.length}}));
-  if(['/', '/linear-feet-calculator/', '/project/'].includes(path))await page.screenshot({path:'public-audit/'+(path==='/'?'home':path.split('/')[1])+'-'+width+'.png'});
+  if(visualPaths.has(path))await page.screenshot({path:'public-audit/'+(path==='/'?'home':path.split('/')[1])+'-'+width+'.png'});
  }catch(e){r.error=e.message}
  r.pageErrors=errors;r.externalRequests=external;r.failedRequests=failed;
  r.ok=!r.error&&r.status===200&&r.finalUrl===origin+path&&r.h1===1&&r.lang==='en'&&!r.overflow&&!r.calculatorErrors&&!!r.headers?.csp&&r.headers?.nosniff==='nosniff'&&/noindex/i.test(r.headers?.robots||'')&&/noindex/i.test(r.metaRobots||'')&&!errors.length&&!external.length&&!failed.length;
@@ -33,11 +35,12 @@ async function inspect(path,width){
 }
 try{
  // Two workers bound concurrent traffic; fresh contexts prevent cached transfers from contaminating measurements.
- const jobs=[...paths.map(path=>[path,390]),...['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].map(path=>[path,1440])];
+ const jobs=[...paths.map(path=>[path,390]),...['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/',soffitPath].map(path=>[path,1440])];
  let cursor=0;await Promise.all(Array.from({length:2},async()=>{while(cursor<jobs.length){let [path,width]=jobs[cursor++];await inspect(path,width)}}));
 }finally{await browser.close()}
 const measured=results.filter(r=>Number.isFinite(r.observedCls));
+const soffit=results.filter(r=>r.path===soffitPath).map(({path,width,status,ok,observedCls,lcpMs,error})=>({path,width,status,ok,observedCls,lcpMs,error}));
 const layout={measured:measured.length,atMostPointOne:measured.filter(r=>r.observedCls<=.1).length,abovePointOne:measured.filter(r=>r.observedCls>.1).length,abovePointTwoFive:measured.filter(r=>r.observedCls>.25).length,worst:[...measured].sort((a,b)=>b.observedCls-a.observedCls).slice(0,12).map(({path,width,observedCls})=>({path,width,observedCls}))};
-let report={origin,expectedRevision:expected,build,buildError,revisionMatches:!!(expected&&build?.revision===expected),checks:results.length,passed:results.filter(r=>r.ok).length,failures,layout,results,measurement:'Fresh Chromium contexts on GitHub runner; load + 250ms observation, unthrottled, not Lighthouse or field CWV.'};
+let report={origin,expectedRevision:expected,build,buildError,revisionMatches:!!(expected&&build?.revision===expected),checks:results.length,passed:results.filter(r=>r.ok).length,failures,layout,soffit,results,measurement:'Fresh Chromium contexts on GitHub runner; load + 250ms observation, unthrottled, not Lighthouse or field CWV.'};
 await writeFile('public-audit/report.json',JSON.stringify(report,null,2)+'\n');
-console.log('PUBLIC BROWSER SUMMARY '+JSON.stringify({build,buildError,expected,revisionMatches:report.revisionMatches,checks:report.checks,passed:report.passed,failures,layout,selected:results.filter(r=>['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].includes(r.path)).map(({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes})=>({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes}))}));
+console.log('PUBLIC BROWSER SUMMARY '+JSON.stringify({build,buildError,expected,revisionMatches:report.revisionMatches,checks:report.checks,passed:report.passed,failures,layout,soffit,selected:results.filter(r=>['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].includes(r.path)).map(({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes})=>({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes}))}));
