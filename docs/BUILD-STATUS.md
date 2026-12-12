@@ -20,3 +20,6 @@ Accurate straight edge-start layout cell sizes for pavers and drop ceilings, ran
 
 ## V2.2 rectangular material layouts
 Paver: internal joint width, rotated orientation, straight and half-pitch running bond, purchase-cost estimate and geometry shared by counts and SVG. Ceiling: edge-start or equal balanced borders, full/partial tile counts. Draw up to 1,000 positions; calculate up to 1,000,000. No offcut reuse, minimum border cut constraints, herringbone, perimeter gap or structural ceiling grid design. Prices are examples, not current product quotes. No route/index changes.
+
+## V2.3 exterior takeoff
+Soffit supports separate measured edge records with explicit SKU, effective width, cut depth, stock length, channels and price, grouped only by identical specification; structured purchase lines stored with snapshots. Lap siding uses rectangular opening unions, deducts fully covered exposed course bands, retains partial-notch stock, splits remaining runs by stock and minimum piece length, and draws courses/openings. No structural fastening, staggered seam certification, ventilation assessment, fascia accessory package counts or project-wide pooled purchasing yet. Preview/indexing unchanged.
