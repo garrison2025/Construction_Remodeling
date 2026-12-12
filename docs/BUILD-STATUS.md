@@ -14,3 +14,6 @@ Project Studio now stores a versioned room model and snapshots in one local Inde
 
 ## UI V2 hybrid implementation candidate
 Owner accepted recommended direction (Architectural Studio main visual, engineering cut workspace, mobile task flow). This change keeps all calculation engine and project storage code and routes; adds a homepage room measurement, structured cut and stock inputs, priority result selection and mobile result dock. Design review and actual deployed browser evidence are separate from code acceptance; this is not a claim of completed all professional features or independent Design Lock.
+
+## V2.1 planning visuals
+Accurate straight edge-start layout cell sizes for pavers and drop ceilings, range comparison for estimates with low/mid/high results, shared project measurement summary, selected room footprint and explicit recalculation of stale room-linked snapshots. No alternate patterns, joint spacing, material pooling, automatic recalculation or combined project cost claim. Existing numeric engine and project database schema remain unchanged.
