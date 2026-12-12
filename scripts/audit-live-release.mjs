@@ -37,7 +37,7 @@ export async function auditRelease(origin,{request=fetch,expectedRevision=null,p
  await inspect('404',origin+'/__release_audit_missing_page__/',r=>expect('real noindex 404',r.status===404&&noindex(r),r.status));
  await inspect('build marker',origin+'/build-info.json',r=>{
   const j=JSON.parse(r.text);
-  expect('build marker HTTP and scope',r.status===200&&j.routes===paths.length&&j.tools===33&&j.visualReferences===80,JSON.stringify(j));
+  expect('build marker HTTP and scope',r.status===200&&j.mode==='release'&&j.routes===paths.length&&j.tools===33&&j.visualReferences===80,JSON.stringify(j));
   if(expectedRevision)expect('deployed revision',j.revision===expectedRevision,j.revision);
  });
  const h=new URL(origin).hostname,alternate='https://'+(h.startsWith('www.')?h.slice(4):'www.'+h);
