@@ -30,7 +30,7 @@ export function recalculateSnapshot(item,rooms){
  let geometry=roomValues(item.tool,room,item.inputs.mode);if(!geometry)throw Error('This calculation is not linked to room geometry.');
  let inputs={...item.inputs,...geometry},result=tool.run(inputs);
  if(!result.rows.length||result.rows.some(r=>!Number.isFinite(r.value)||r.value<0))throw Error('Recalculation produced invalid quantities.');
- return {...item,inputs,rows:result.rows,cuts:result.cuts||null,roomRevision:room.revision,updated:new Date().toISOString()};
+ return {...item,inputs,rows:result.rows,cuts:result.cuts||null,materials:result.materials||null,roomRevision:room.revision,updated:new Date().toISOString()};
 }
 
 // Explicitly chosen snapshots are additive only. This is not pooled optimization or inventory reservation.
@@ -39,7 +39,7 @@ export function procurementSummary(project,selectedIds){
  for(const item of project.items){if(!selected.has(item.id))continue;
   if(isStale(item,project.rooms)){excluded.push(item.id);warnings.push('A stale snapshot was excluded. Recalculate it before ordering.');continue}
   if(!Array.isArray(item.materials)||!item.materials.length){warnings.push('A selected snapshot has no structured material order lines.');continue}
-  for(let i=0;i<item.materials.length;i++){let m=item.materials[i];if(!m||typeof m.sku!=='string'||!m.sku.trim()||m.sku.length>40||typeof m.spec!=='string'||!m.spec.trim()||m.spec.length>160||m.unit!=='panels'||!Number.isSafeInteger(m.quantity)||m.quantity<0||!Number.isFinite(m.unitPrice)||m.unitPrice<0||!Number.isFinite(m.cost)||m.cost<0||Math.abs(m.cost-m.quantity*m.unitPrice)>1e-7*Math.max(1,m.cost)){warnings.push('An invalid material line was excluded. Recalculate the snapshot.');continue}
+  for(let i=0;i<item.materials.length;i++){let m=item.materials[i];if(!m||typeof m.sku!=='string'||!m.sku.trim()||m.sku.length>40||typeof m.spec!=='string'||!m.spec.trim()||m.spec.length>160||!['panels','packages','ft²'].includes(m.unit)||!Number.isFinite(m.quantity)||m.quantity<0||m.quantity>1e12||(m.unit!=='ft²'&&!Number.isSafeInteger(m.quantity))||!Number.isFinite(m.unitPrice)||m.unitPrice<0||!Number.isFinite(m.cost)||m.cost<0||Math.abs(m.cost-m.quantity*m.unitPrice)>1e-7*Math.max(1,m.cost)){warnings.push('An invalid material line was excluded. Recalculate the snapshot.');continue}
    const key=JSON.stringify(m.explicitSku===true?[m.sku,m.spec,m.unit,m.unitPrice]:[item.id,i,m.sku,m.spec,m.unit,m.unitPrice]);
    let line=groups.get(key);if(!line){line={sku:m.sku,spec:m.spec,unit:m.unit,unitPrice:m.unitPrice,quantity:0,cost:0,sources:0,explicitSku:m.explicitSku===true};groups.set(key,line)}
    line.quantity+=m.quantity;line.cost+=m.quantity*m.unitPrice;line.sources++;
