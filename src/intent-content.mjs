@@ -46,7 +46,7 @@ export const intentSections = {
     ],
     [
       "Carpet cost for 1,000 square feet",
-      "A total area alone cannot determine the roll purchase quantity: room dimensions, roll width and seam direction affect waste. Estimate each rectangular room separately and sum non-overlapping scopes."
+      "Use the area-only mode for preliminary budgeting. A total area alone cannot determine actual roll purchase quantity: room dimensions, roll width and seam direction affect waste. Estimate each rectangular room separately for a purchase plan."
     ],
     [
       "How much carpet do I need?",
@@ -203,5 +203,108 @@ export const taskLinks = {
     "laminate-flooring-calculator",
     "hardwood-flooring-calculator",
     "carpet-installation-cost-calculator"
+  ]
+};
+
+const additions = {
+  "linear-feet-calculator": [
+    [
+      "Linear feet to feet and inches",
+      "A linear foot is the same length as a foot. For example, 10 linear feet equals 10 feet or 120 inches. One foot does not equal one square foot unless the measured strip is one foot wide."
+    ],
+    [
+      "Linear feet formula for several boards or fence runs",
+      "Add all measured lengths in a common unit. For three fence runs of 12 ft, 8 ft and 15 ft, the total is 35 linear feet. Deduct measured gate openings only if excluded from the material. Use the fence cost calculator for sections and posts."
+    ],
+    [
+      "Square feet to linear feet conversion table",
+      "For 100 square feet of coverage, a 3-inch effective width requires 400 linear feet, a 6-inch width requires 200, and a 12-inch width requires 100, before waste. Width is required; area alone cannot determine length."
+    ],
+    [
+      "How to measure mixed feet and inches",
+      "Enter lengths such as 10' 6 in and 8 ft in multiple runs mode, using commas between runs. Bare numeric lengths mean feet. Explicit inch units are required for an inch-only cut."
+    ]
+  ],
+  "home-addition-cost-calculator": [
+    [
+      "12x24 addition cost calculator example",
+      "A 12 by 24 ft room has 288 ft². At an illustrative entered $150/ft², direct cost is $43,200 before extra costs, tax and contingency. For a 500 sq ft addition cost estimate, select measured total added floor area and enter 500."
+    ],
+    [
+      "Two-story addition cost calculator",
+      "For two equal 12 by 20 ft added floors, enter two floors for 480 ft². If floors have different sizes, sum their measured new floor areas and use total-area mode. Separate structural and access work in the quote if not included in the rate."
+    ],
+    [
+      "Bedroom or bathroom addition cost estimator",
+      "A bedroom, bathroom or primary suite may have different plumbing, electrical and finish scopes. Enter comparable installed rates or use itemized mode. Do not assume the example rate applies to your project."
+    ],
+    [
+      "DIY versus contractor addition costs",
+      "For a DIY budget, enter materials, any paid labor, design and permits, and other direct costs separately. This tool cannot determine whether DIY structural work is permitted or appropriate."
+    ],
+    [
+      "How to compare home extension estimates",
+      "Ask contractors for written descriptions of work, materials, price and completion scope. Use the calculator to compare the same measured area and inclusions rather than assuming that a lower cost per square foot represents the same work."
+    ]
+  ],
+  "carpet-installation-cost-calculator": [
+    [
+      "Carpet cost per square yard",
+      "One square yard equals nine square feet. If carpet is quoted at $27 per square yard, its price is $3 per square foot. Select the material price unit; padding, labor and removal still use measured square feet."
+    ],
+    [
+      "Cost to carpet 1000 square feet",
+      "Select area-only budget mode for a preliminary estimate when dimensions are unknown. With 1,000 ft², 10% material allowance, $3/ft² carpet, $0.75/ft² padding and $1/ft² labor, the illustrative total is $5,050 before removal. Roll purchase requires room dimensions and seam planning."
+    ],
+    [
+      "Carpet sizing and yardage calculator",
+      "Use the measured room mode for rectangular roll strips and read the purchased area in both square feet and square yards. Area-only mode gives a budgeting quantity, not a cutting plan."
+    ],
+    [
+      "Carpet removal cost calculator",
+      "Enter removal rate per measured floor square foot. For 200 ft² at an entered $0.50/ft², removal adds $100. Verify whether removal and disposal are included in your contractor quote."
+    ],
+    [
+      "Can this estimate carpet for stairs?",
+      "No. Stair treads, risers, nosings, landings, pattern direction and installation details require separate measurement and a product-specific plan. The rectangular roll planner does not calculate stair carpet or a 13-step installation quote."
+    ],
+    [
+      "Average carpet installation price versus your estimate",
+      "This calculator does not fetch current national or local average prices. Enter an actual quote for the carpet, pad, labor and removal. Compare total cost and installed price per measured square foot using the same scope."
+    ]
+  ]
+};
+for (const [slug,sections] of Object.entries(additions)) intentSections[slug].push(...sections);
+export const methodReferences = {
+  "linear-feet-calculator": [
+    [
+      "NIST Guide to the SI — unit conversion factors",
+      "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+      "Reference for standard length and area units; our arithmetic examples are original."
+    ]
+  ],
+  "home-addition-cost-calculator": [
+    [
+      "FTC — How To Avoid a Home Improvement Scam",
+      "https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam",
+      "Guidance on comparing written estimates and checking contractor credentials; not a source of market rates."
+    ]
+  ],
+  "carpet-installation-cost-calculator": [
+    [
+      "Carpet and Rug Institute — Installation Tips",
+      "https://carpet-rug.org/carpet-for-homes/installation-tips/",
+      "Residential carpet installation guidance and professional installation considerations."
+    ],
+    [
+      "Carpet and Rug Institute — Installation Standards",
+      "https://carpet-rug.org/resources/installation-standards/",
+      "Links to industry installation standards. Our quantity model does not certify compliance."
+    ],
+    [
+      "NIST — Unit conversion factors",
+      "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+      "Reference for standard area units."
+    ]
   ]
 };
