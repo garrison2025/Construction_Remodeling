@@ -84,7 +84,7 @@ export const guides = {
     "Use labeled coverage for a fast box estimate. For rectangular plank layout, enter length, width, perimeter gap and actual planks per package. Compare direction and half-plank starts.",
     "An 8 × 1 ft rectangle with 48 × 6 in planks has five positions in alternating half-plank mode without a gap: three full and two cut positions.",
     "Can I reuse the two half cuts?",
-    "The current model reserves one whole plank per position. It does not reuse offcuts or certify minimum manufacturer joint staggering.",
+    "The default reserves one whole plank per position. Optional end pairing combines compatible opposite factory ends of full-width rows when both pieces and two saw kerfs fit one stock board. It does not reuse interior or ripped pieces or certify manufacturer joint staggering.",
     "plank"
   ],
   "drop-ceiling-calculator": [
@@ -252,7 +252,7 @@ export const guides = {
     "Use labeled package coverage or a fixed-size rectangular layout. Set actual board dimensions, gap, direction, minimum edge width and package count.",
     "An 8 × 1 ft rectangle with four 48 × 6 in positions uses two packages if each contains two boards, before allowance.",
     "Does this handle random-length hardwood bundles?",
-    "No. The current plank planner uses fixed-size boards and does not optimize offcuts. Use actual labeled coverage for mixed-length packages.",
+    "No. Fixed-size mode supports optional opposite factory-end pairing, not random-length nesting. Use actual labeled coverage for mixed-length packages.",
     "hardwood"
   ],
   "countertop-calculator": [
