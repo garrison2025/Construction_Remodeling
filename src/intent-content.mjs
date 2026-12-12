@@ -78,7 +78,7 @@ export const intentSections = {
   "siding-calculator": [
     [
       "Vinyl siding coverage and siding replacement cost",
-      "Use effective coverage on the selected product label. The result is material cost only, excluding removal, trim, fastening, labor and other installation charges."
+      "Use effective coverage on the selected product label. Select primary materials or add the supported measured accessories. The result is a material estimate, not a complete installed quote including labor, removal and all fastening requirements."
     ]
   ],
   "gravel-calculator": [
