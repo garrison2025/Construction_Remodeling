@@ -9,6 +9,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm test && npm run build && node scripts/check.mjs"
+    "check": "npm test && npm run build && node scripts/check.mjs && node scripts/check-release.mjs"
   }
 }
