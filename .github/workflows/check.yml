@@ -87,3 +87,23 @@ jobs:
           name: cross-browser-review
           path: cross-browser-review
           retention-days: 7
+
+  production-observation:
+    if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'v6-7-production-observability'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/observe-production.mjs
+        env:
+          EXPECTED_PUBLIC_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-observation
+          path: production-observation
+          retention-days: 30
