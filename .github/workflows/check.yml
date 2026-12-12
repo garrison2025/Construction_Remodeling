@@ -36,3 +36,14 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.66.0
       - run: npm run build
       - run: node scripts/browser-check.mjs
+
+  public-preview-probe:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/probe-public-preview.mjs

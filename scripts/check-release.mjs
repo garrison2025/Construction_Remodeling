@@ -12,7 +12,7 @@ assert.equal(releaseConfig({}).enabled,false);
 try{
  execFileSync(process.execPath,['scripts/build.mjs'],{env,stdio:'inherit'});
  let count=0,xml=await readFile('dist/sitemap.xml','utf8'),headers=await readFile('dist/_headers','utf8'),robots=await readFile('dist/robots.txt','utf8');
- assert.equal((xml.match(/<loc>/g)||[]).length,45);assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));assert.ok(!/^\/\*\n  X-Robots-Tag: noindex/m.test(headers));
+ assert.equal((xml.match(/<loc>/g)||[]).length,45);assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));assert.ok(!/^\/\*\n  X-Robots-Tag: noindex/m.test(headers));assert.ok(headers.includes('https://:project.pages.dev/*\n  X-Robots-Tag: noindex'));assert.ok(headers.includes('https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex'));
  for(let [path,meta] of Object.entries(pageSEO)){let html=await readFile('dist'+path+'index.html','utf8'),yes=meta.indexPolicy==='CONDITIONAL_INDEX';
  assert.equal(html.includes('content="index,follow"'),yes,path);assert.equal(xml.includes('<loc>'+origin+path+'</loc>'),yes,path);assert.equal(html.includes('rel="canonical" href="'+origin+path+'"'),yes,path);
  if(yes){let m=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);assert.ok(m,path);let json=JSON.parse(m[1]);assert.equal(json['@context'],'https://schema.org');assert.ok(json['@graph'].some(x=>x['@type']==='WebPage'&&x.url===origin+path));count++}else assert.ok(headers.includes(path+'\n  X-Robots-Tag: noindex'));
