@@ -45,3 +45,6 @@ A separate pull-request/manual CI browser job serves the actual dist over loopba
 
 ## V2.8 dedicated guides and diagram library
 All 33 tools now have a visible static field guide, an illustrative scenario, a question/answer and model boundaries. Original SVG schematics are generated locally for each tool with titles/description, linked from the diagram library and tools. 33 assets, not the full planned 80; several share a visual convention and are not unique engineering designs. The guide claims reflect implemented scope; examples are illustrative arithmetic, not new independently reviewed golden cases or live market rates. No search rank or full keyword-body coverage claim. Existing preview noindex, 47 routes, zero runtime dependencies remain unchanged.
+
+## V2.9 worked reference illustrations
+47 additional SVG visual references tied to explicit input scenarios and 47 numeric regression fixtures with manually specified expected outputs. Combined library: 33 base measurement schematics + 47 worked-case illustrations = 80 SVG assets. Some worked cases are numeric comparison/breakdown diagrams, not engineering drawings; some scenarios overlap previous regression tests. No claim of 80 distinct construction details or 47 independent expert-reviewed golden fixtures. All 33 tools link relevant worked examples. Existing noindex and route count unchanged.

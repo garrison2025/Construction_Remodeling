@@ -4,6 +4,8 @@ import {catalog} from '../src/engine.mjs';
 import {pageSEO} from '../src/seo.mjs';
 import {guides} from '../src/guides.mjs';
 import {diagramFor} from '../src/diagrams.mjs';
+import {referenceCases} from '../src/reference-cases.mjs';
+import {referenceDrawing} from '../src/reference-drawings.mjs';
 const dirs=(await readdir('dist',{withFileTypes:true})).filter(d=>d.isDirectory()&&d.name!=='assets');assert.equal(dirs.length,46);
 let paths=['dist/index.html','dist/404.html',...dirs.map(d=>'dist/'+d.name+'/index.html')];
 for(let p of paths){let html=await readFile(p,'utf8');assert.ok(html.includes('noindex,nofollow'),p);assert.equal((html.match(/<h1>/g)||[]).length,1,p);for(let m of html.matchAll(/href="(\/[^"#]*)"/g)){let target=m[1];if(target.startsWith('/assets/'))await stat('dist'+target);else await stat('dist'+target+'index.html')}}
@@ -14,4 +16,6 @@ for(let [route,meta] of Object.entries(pageSEO)){let html=await readFile('dist'+
 console.log('47 SEO records, 639 research-candidate count, unique titles, descriptions, social metadata and noindex verified. No canonical domain or sitemap selected.');
 console.log('47 candidate routes and 404: paths, H1, internal links and preview indexing checks passed.');
 
-assert.equal(Object.keys(guides).length,33);let svgFiles=[];for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8'),p='dist/assets/'+t.slug+'.svg',svg=await readFile(p,'utf8');assert.ok(html.includes('class="tool-guide"'),t.slug);assert.ok(html.includes('/assets/'+t.slug+'.svg'));assert.equal(svg,diagramFor(t).svg);assert.ok(svg.includes('<title>')&&svg.includes('<desc>'));assert.ok(!/<script|onload=|foreignObject/i.test(svg));svgFiles.push(svg)}assert.equal(new Set(svgFiles).size,33);let library=await readFile('dist/diagrams/index.html','utf8');assert.equal((library.match(/<figure>/g)||[]).length,33);console.log('33 dedicated guides, 33 original SVG files and diagram library links verified.');
+assert.equal(Object.keys(guides).length,33);let svgFiles=[];for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8'),p='dist/assets/'+t.slug+'.svg',svg=await readFile(p,'utf8');assert.ok(html.includes('class="tool-guide"'),t.slug);assert.ok(html.includes('/assets/'+t.slug+'.svg'));assert.equal(svg,diagramFor(t).svg);assert.ok(svg.includes('<title>')&&svg.includes('<desc>'));assert.ok(!/<script|onload=|foreignObject/i.test(svg));svgFiles.push(svg)}assert.equal(new Set(svgFiles).size,33);let library=await readFile('dist/diagrams/index.html','utf8');assert.equal((library.match(/<figure>/g)||[]).length,80);console.log('33 dedicated guides, 33 original SVG files and diagram library links verified.');
+
+assert.equal(referenceCases.length,47);for(let c of referenceCases){let t=catalog.find(t=>t.slug===c.slug),p='dist/assets/'+c.slug+'--'+c.id+'.svg',svg=await readFile(p,'utf8');assert.equal(svg,referenceDrawing(t,c).svg);assert.ok(!/<script|onload=|foreignObject/i.test(svg));assert.ok((await readFile('dist/'+c.slug+'/index.html','utf8')).includes('/assets/'+c.slug+'--'+c.id+'.svg'));svgFiles.push(svg)}assert.equal(new Set(svgFiles).size,80);console.log('80 visual references: 33 base schematics and 47 worked-case illustrations.');
