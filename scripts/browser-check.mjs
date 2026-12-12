@@ -1,7 +1,7 @@
 import {visibleFields} from '../src/field-state.mjs';
 import { chromium } from 'playwright';
 import {createServer} from 'node:http';
-import {readFile,stat} from 'node:fs/promises';
+import {readFile,stat,mkdir} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import {catalog} from '../src/engine.mjs';
@@ -68,5 +68,10 @@ try{
  page.once('dialog',d=>d.accept());await page.locator('#finish-cut-plan').click();await until(async()=> (await page.locator('#inventory-history').textContent()).includes('CI-TRIM'));assert.match(await page.locator('#inventory-stock').innerText(),/1\.75 in/);assert.equal(await page.locator('#inventory-sources input').count(),0);pass++;
  tab.once('dialog',d=>d.accept());await tab.locator('#finish-cut-plan').click();await until(async()=> (await tab.locator('#project-status').textContent()).includes('snapshot'));pass++;
  await page.reload();await until(async()=> (await page.locator('#inventory-history').textContent()).includes('CI-TRIM'));assert.match(await page.locator('#inventory-stock').innerText(),/1\.75 in/);assert.equal(await page.locator('#project-items input[type=checkbox]:disabled').count(),2);pass++;
+ let staticContext=await b.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});let staticPage=await staticContext.newPage();await staticPage.goto(origin+'/soffit-fascia-calculator/');assert.equal(await staticPage.locator('#drawing .cut-row').count(),8);let staticCuts=await staticPage.locator('#drawing .cut-row small').allTextContents();await staticContext.close();
+ await page.setViewportSize({width:390,height:844});await page.goto(origin+'/soffit-fascia-calculator/');await until(async()=>await page.locator('#drawing .cut-row').count()===8);assert.deepEqual(await page.locator('#drawing .cut-row small').allTextContents(),staticCuts);pass++;
+ await mkdir('visual-review',{recursive:true});
+ await page.locator('#visual-panel').screenshot({path:'visual-review/soffit-cut-list-mobile.png',animations:'disabled'});
+ for(let width of [390,1440]){await page.setViewportSize({width,height:900});await page.goto(origin+'/');await page.screenshot({path:'visual-review/home-'+width+'.png',animations:'disabled'});await page.locator('.project-paths').screenshot({path:'visual-review/task-paths-'+width+'.png',animations:'disabled'});await page.goto(origin+'/project/');await until(async()=> (await page.locator('#project-items').textContent()).includes('Laminate Flooring'));await page.screenshot({path:'visual-review/project-'+width+'.png',animations:'disabled'});await page.locator('#saved-calculations').screenshot({path:'visual-review/project-calculations-'+width+'.png',animations:'disabled'});await page.goto(origin+'/square-footage-calculator/');await page.locator('[name=shapeMode]').selectOption('regions');await page.locator('#input-panel').screenshot({path:'visual-review/measurement-'+width+'.png',animations:'disabled'});}
  assert.deepEqual(errors,[]);console.log('HTTP browser checks passed: '+pass+'; real IndexedDB persistence, stale recalculation, cross-tab reads, CSV and production-style CSP.');
 }finally{await ctx?.close();await b?.close();server.close();}

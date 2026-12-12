@@ -88,3 +88,6 @@ Shared static/runtime field groups put setup before measurements, product/layout
 
 ## V4.3 task pathways and snapshot filtering
 Six home task pathways with 18 direct tool links; room, category, status and text filters; explicit hidden-selection count and clear selection. Filters never change the material subtotal. Selection is session-only, not purchased/paid status. Four state tests and three browser checks. No additional routes, runtime dependencies or index activation.
+
+## V4.4 stable initial stock drawings and visual review
+Shared escaped cut-list markup renders default soffit stock diagrams during static build and at runtime. Preserve full list and geometry; no changed quantity contracts. Added static/no-JS versus interactive comparison and markup escaping test. Actual responsive screenshots of home, task paths, populated project, structured measurements and soffit drawings are retained as CI artifacts. Public preview probe checks prior deployed base; measure V4.4 live after deployment. No new dependencies or indexing changes.

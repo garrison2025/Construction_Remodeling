@@ -31,3 +31,19 @@ export function visibleFields(t,v){let slug=t.slug,allowed=null;
 export const requiredField=id=>!['sku','primerSku','postSku','gateSku'].includes(id);
 export function primaryResult(t,r,inputs){let slug=t.slug;let primary=r.rows[0];if(r.cuts&&(inputs.mode==='cut'||inputs.trimMode==='cuts'))primary=r.rows.find(x=>x.label==='New purchase cost')||primary;else if(t.layout==='estimate')primary=r.rows.find(x=>/^(Total|Estimated total|Mid estimate|Estimated cost)$/i.test(x.label))||primary;else if(t.layout==='layout')primary=r.rows.find(x=>/^(Purchase pavers|Purchase tiles|Fixture count|Stock boards|Estimated cost)$/i.test(x.label))||primary;else if(t.layout==='proc')primary=r.rows.find(x=>/^(Purchase units|Purchase packages|Required bags|Bags|Stock panels|Panels|Ready-mix order|Finish paint)$/i.test(x.label))||primary;if(slug==='concrete-slab-calculator'&&inputs.orderMode==='ready')primary=r.rows.find(x=>x.label==='Ready-mix order')||primary;if(slug==='mulch-calculator'&&inputs.orderMode==='bulk')primary=r.rows.find(x=>x.label==='Bulk order')||primary;if(slug==='exterior-paint-calculator'&&inputs.paintScope==='installed')primary=r.rows.find(x=>x.label==='Estimated total')||primary;if(slug==='gravel-calculator')primary=r.rows.find(x=>x.label==='Selected order quantity')||primary;return primary;}
 export const formatResult=(v,unit)=>unit==='USD'?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v):new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(v);
+
+const escapeCutText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function cutListMarkup(cuts){
+ const esc=escapeCutText,fmt=v=>formatResult(v,'');
+ return cuts.map((b,i)=>{
+  let label='Stock '+(i+1)+(b.sku?' · '+b.sku:'')+(b.existing?' · existing':' · purchase')+' · '+fmt(b.length)+' in · remaining '+fmt(b.left)+' in';
+  let shapes='<rect x="0" y="0" width="300" height="26" fill="#cdd6cb"></rect>',at=0;
+  for(let [j,p] of b.cuts.entries()){
+   let w=p/b.length*300;
+   shapes+='<rect x="'+esc(at)+'" y="0" width="'+esc(w)+'" height="26" fill="'+(j%2?'#397e70':'#155d50')+'" stroke="#fffefa" stroke-width="1"></rect>';
+   if(w>28)shapes+='<text x="'+esc(at+w/2)+'" y="17" text-anchor="middle" font-size="10" fill="white">'+esc(fmt(p))+' in</text>';
+   at+=w;let k=(b.kerf||0)/b.length*300;if(k>0)shapes+='<rect x="'+esc(at)+'" y="0" width="'+esc(k)+'" height="26" fill="#b45d2b"></rect>';at+=k;
+  }
+  return '<div class="cut-row"><small>'+esc(label)+'</small><svg viewBox="0 0 300 26" width="300" height="26" role="img" aria-label="'+esc('Stock '+(i+1)+' cut lengths '+b.cuts.join(', ')+' inches')+'">'+shapes+'</svg></div>';
+ }).join('')+'<p>Green = cut pieces; orange = reserved kerf; gray = offcut.</p>';
+}
