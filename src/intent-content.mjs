@@ -78,7 +78,7 @@ export const intentSections = {
   "siding-calculator": [
     [
       "Vinyl siding coverage and siding replacement cost",
-      "Use effective coverage on the selected product label. Select primary materials or add the supported measured accessories. The result is a material estimate, not a complete installed quote including labor, removal and all fastening requirements."
+      "Use effective coverage on the selected product label. Select primary materials or add the supported measured accessories. Select installed scope to add labor, removal and other separately quoted charges. The tool does not determine fastening requirements."
     ]
   ],
   "gravel-calculator": [
@@ -96,7 +96,7 @@ export const intentSections = {
   "blown-in-insulation-calculator": [
     [
       "Blown-in insulation cost estimate",
-      "Multiply the required bag count by the price per bag. Enter both coverage constraints from the same product label row. The result excludes rental, labor and removal."
+      "Multiply the required bag count by the price per bag. Enter both coverage constraints from the same product label row. Material-only mode excludes rental, labor and removal. Installed scope lets you enter these costs separately."
     ]
   ],
   "sod-calculator": [
@@ -120,7 +120,7 @@ export const intentSections = {
   "stucco-calculator": [
     [
       "Stucco cost per square foot",
-      "Calculate material volume at the entered thickness and label yield. Bag cost is not the full installed cost; labor, substrate preparation and finishing must be quoted separately."
+      "Calculate material volume at the entered thickness and label yield. In installed scope add quoted labor, substrate preparation and other separate charges to the bag cost; do not count the same scope twice."
     ]
   ],
   "roofing-calculator": [
@@ -345,7 +345,7 @@ const remainingIntentSections = {
   "blown-in-insulation-calculator": [
     [
       "Attic blown-in insulation cost calculator",
-      "Enter measured attic area, product-specific coverage and minimum bags from the same label row. Material cost is required bags times price per bag. Add installer, equipment and removal quotes outside this material calculation; the tool does not estimate current installation rates or select an R-value."
+      "Enter measured attic area, product-specific coverage and minimum bags from the same label row. Material cost is required bags times price per bag. Select installed scope to add installer and removal rates per measured attic square foot and separate rental or other costs. The tool does not retrieve current installation rates or select an R-value."
     ]
   ],
   "trim-calculator": [
@@ -367,7 +367,7 @@ const remainingIntentSections = {
     ],
     [
       "Siding cost per square foot and replacement scope",
-      "Material cost is packages multiplied by entered package price. Optional measured accessories can be included using actual coverage and prices. Divide the selected material subtotal by net wall area for a material-only estimate. Installed or replacement costs also require labor, removal and disposal quotes; do not interpret the material total as an installed price."
+      "Material cost is packages multiplied by entered package price. Optional measured accessories can be included using actual coverage and prices. Divide the selected material subtotal by net wall area for a material-only estimate. For installed or replacement cost, enter labor and removal per measured net square foot and separate extras such as disposal. The calculator reports the combined total and cost per square foot; it does not fetch market prices."
     ]
   ],
   "drop-ceiling-calculator": [
@@ -441,7 +441,7 @@ const remainingIntentSections = {
   "stucco-calculator": [
     [
       "Stucco cost per square foot and re-stucco estimates",
-      "The material tool calculates mixed volume, labeled bag yield and bag cost. For 120 ft² at 0.5 in, net volume is 5 ft³. It does not estimate substrate repair, removal, lath, scaffolding or installed labor. Obtain a scope-specific quote for a complete re-stucco job."
+      "The material tool calculates mixed volume, labeled bag yield and bag cost. For 120 ft² at 0.5 in, net volume is 5 ft³. Installed scope adds entered labor and removal/preparation rates plus separate costs for items such as lath or scaffolding. The model does not determine the required repairs or accessory quantities. Use scope-specific quotes for re-stucco work."
     ]
   ],
   "countertop-calculator": [
@@ -591,3 +591,6 @@ methodReferences['recessed-lighting-calculator']=[['Autodesk — Light Fixtures 
 intentSections["home-addition-cost-calculator"].push(["All-in addition cost per square foot versus the entered rate","In area-rate mode, the low, middle and high results each include separately entered extras, tax and contingency. The corresponding per-square-foot results divide those totals by measured new floor area. Itemized and trade modes report total per square foot as well. Select bedroom, bathroom or another addition type as a planning label, then enter scope-specific prices."]);
 intentSections["carpet-installation-cost-calculator"].push(["How much carpet for 13 stairs?","For 13 identical closed-riser steps, each 36 in wide, with a 10 in tread, 7 in riser and 1 in fitting allowance, a 12 ft roll fits four individual pieces across. Four rows at 18 in each need 6 linear feet of roll, or 72 ft² (8 yd²), before any extra allowance or pattern repeat. Enter actual measurements and confirm that individual step seams are acceptable. At an illustrative $3/ft² and $10 per step labor, the total is $346 with padding and removal set to zero."]);
 intentSections["soffit-fascia-calculator"].push(["Soffit and fascia material order versus installation cost","Select Panels + fascia and channels to include fascia and channel stock counts using actual effective piece lengths, unit prices and the entered accessory allowance. The panel cut list accounts for stock length and kerf; the accessory lengths are pooled quantity estimates, not edge-by-edge cut plans. Add removal, labor, access and other separately quoted installation charges outside this material estimate."]);
+
+intentSections["deck-cost-calculator"].push(["Deck replacement and covered deck budget","Enter a rate that matches the complete installed scope or a material-only or labor-only scope, never add an included charge again. Enter demolition, disposal or a separately quoted cover as extra costs if excluded from the rates. Use net measured deck area and compare the three scenarios. The tool does not calculate structural lumber quantities or a roof design."]);
+intentSections["drop-ceiling-calculator"].push(["Drop ceiling cost and T-bar grid estimate","Tile mode estimates the rectangular panel layout. For the supported exact-bay system mode, enter actual tile, main beam, cross tee, wall molding and hanger assembly prices; the result provides a material budget. Other grid layouts, load capacity and installation labor require a separate quote or compatible system design."]);
