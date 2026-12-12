@@ -1,7 +1,7 @@
 // Original schematic drawings, not installation or engineering certification.
 import {guides} from './guides.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rect=(x,y,w,h,fill='#dce9df',extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="#205e50" stroke-width="1.5" '+extra+'/>';
+const rect=(x,y,w,h,fill='#dce9df',extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+(extra.includes('stroke=')?'':'stroke="#205e50" ')+(extra.includes('stroke-width=')?'':'stroke-width="1.5" ')+extra+'/>';
 const line=(x,y,X,Y,extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="#205e50" stroke-width="1.5" '+extra+'/>';
 const txt=(x,y,t,size=13)=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+size+'" fill="#20312f" text-anchor="middle">'+esc(t)+'</text>';
 const poly=(p,f='#dce9df')=>'<polygon points="'+p+'" fill="'+f+'" stroke="#205e50" stroke-width="1.5"/>';
