@@ -38,7 +38,8 @@ export function recalculateSnapshot(item,rooms){
 // Explicitly chosen snapshots are additive only. This is not pooled optimization or inventory reservation.
 export function procurementSummary(project,selectedIds){
  const selected=new Set(selectedIds),groups=new Map(),warnings=[],excluded=[];let totalCents=0n;
- const maxCents=100000000000000n; // $1 trillion; cents remain distinguishable in Number output.const groupAmounts=new Map();
+ const maxCents=100000000000000n; // $1 trillion; cents remain distinguishable in Number output.
+ const groupAmounts=new Map();
  const cents=a=>(a.n*200n+a.d)/(2n*a.d);
  for(const item of project.items){if(!selected.has(item.id))continue;
   if(completedSnapshot(project,item.id)){excluded.push(item.id);warnings.push('A completed cut snapshot was excluded from the material order.');continue}
