@@ -28,7 +28,7 @@ export function recalculateSnapshot(item,rooms){
  let room=rooms.find(r=>r.id===item.roomId),tool=catalog.find(t=>t.slug===item.tool);
  if(!room||!tool||!item.inputs||typeof item.inputs!=='object'||Array.isArray(item.inputs))throw Error('This snapshot cannot be recalculated. Open the calculator instead.');
  let geometry=roomValues(item.tool,room,item.inputs.mode);if(!geometry)throw Error('This calculation is not linked to room geometry.');
- let inputs={...item.inputs,...geometry},result=tool.run(inputs);
+ if(item.inputs.trimMode==='cuts'||item.inputs.regionMode==='multi')throw Error('This calculation uses independent measurements. Open the calculator instead.');let inputs={...item.inputs,...geometry},result=tool.run(inputs);
  if(!result.rows.length||result.rows.some(r=>!Number.isFinite(r.value)||r.value<0))throw Error('Recalculation produced invalid quantities.');
  return {...item,inputs,rows:result.rows,cuts:result.cuts||null,materials:result.materials||null,roomRevision:room.revision,updated:new Date().toISOString()};
 }

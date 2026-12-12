@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog} from '../src/engine.mjs';
+import {procurementSummary} from '../src/planning.mjs';
+const run=(slug,patch={})=>{let t=catalog.find(t=>t.slug===slug),v={...Object.fromEntries(t.fields.map(f=>[f.id,f.value])),...patch};return t.run(v)};
+const row=(r,l)=>r.rows.find(x=>x.label===l)?.value;
+test('siding regions include gables and deduct openings once',()=>{let r=run('siding-calculator',{regionMode:'multi',regions:'10|8|10|20;10|6|0|0',cover:20,waste:0,price:10});assert.equal(row(r,'Net area'),130);assert.equal(r.materials[0].quantity,7);assert.equal(r.materials[0].cost,70)});
+test('paver order contains pavers only, not unpriced base material',()=>{let r=run('paver-calculator',{l:2,w:1,pl:12,pw:6,waste:0,price:3});assert.equal(r.materials.length,1);assert.equal(r.materials[0].quantity,4);assert.equal(r.materials[0].cost,12)});
+test('ceiling tile order includes conservative cut positions',()=>{let r=run('drop-ceiling-calculator',{l:9,w:5,tl:4,tw:2,borderMode:'centered',waste:0,price:4});assert.equal(r.materials[0].quantity,9);assert.equal(r.materials[0].cost,36)});
+test('lap siding material quantity matches feasible allocated stock',()=>{let r=run('lap-siding-calculator',{l:10,w:1,exposure:12,stock:12,kerf:0,price:15});assert.equal(r.materials[0].quantity,r.cuts.length);assert.equal(r.materials[0].cost,15)});
+test('lighting order counts fixtures but not installation',()=>{let r=run('recessed-lighting-calculator',{x:3,y:2,price:20});assert.equal(r.materials[0].quantity,6);assert.equal(r.materials[0].cost,120)});
+test('linear feet includes only newly purchased stock',()=>{let r=run('linear-feet-calculator',{mode:'cut'});assert.equal(r.materials.length,1);assert.equal(r.materials[0].quantity,1);assert.equal(r.materials[0].cost,10);assert.equal(run('linear-feet-calculator').materials,undefined)});
+test('trim measurement lower bound never generates an order',()=>{let r=run('trim-calculator');assert.equal(r.materials,undefined);assert.ok(row(r,'Stock quantity lower bound')>0)});
+test('explicit trim cuts generate feasible order not length lower bound',()=>{let r=run('trim-calculator',{trimMode:'cuts',trimCuts:'60 in,60 in,60 in,60 in',stock:8,kerf:.125,price:10});assert.equal(row(r,'New stock pieces'),4);assert.equal(r.materials[0].cost,40)});
+test('distinct product families cannot merge with same SKU',()=>{let a=run('paver-calculator',{sku:'A'}),b=run('recessed-lighting-calculator',{sku:'A'});let q=procurementSummary({rooms:[],items:[{id:'a',materials:a.materials},{id:'b',materials:b.materials}]},['a','b']);assert.equal(q.lines.length,2);assert.equal(q.warnings.length,0)});

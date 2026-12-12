@@ -34,3 +34,6 @@ Seven tools extended: metal roof per measured slope and length/price group; shin
 
 ## V2.6 landscape, finish and installed-cost tools
 Ten tools extended: gravel, mulch, sod, polymeric sand, grout, stucco, fence, gutter, deck, countertop. Independent measured regions, explicit unit/price and mutually exclusive bag/bulk or weight/volume selection; fence sections/posts/gates; gutter installed outlet extras; countertop billing/edge costs. Seven new tools return structured material lines (gravel, mulch, sod, polymeric sand, grout, stucco, fence), bringing total to 18 of 33. Installed-only estimates are not material orders. No structural design, overlapping-region detection, pooled inventory or current market quotes. Existing routes and preview indexing unchanged.
+
+## V2.7 remaining material-order contracts
+Siding, lap siding, pavers, ceiling tiles and light fixtures emit structured purchase lines; Linear Feet cut mode includes only newly purchased stock; Trim adds explicit feasible stock cut mode, with no order generated from the theoretical lower bound. All seven added contracts are supported in appropriate modes; measurements and installed-only estimates remain non-order results. No suspension design, electrical design certification or shared stock transaction. Existing routes/indexing unchanged.
