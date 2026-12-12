@@ -1,3 +1,4 @@
+import {decimal,add,mul} from './purchase-precision.mjs';
 import {completedSnapshot} from './inventory.mjs';
 import {roomGeometry,roomValues,isStale} from './project.mjs';
 import {catalog} from './engine.mjs';
@@ -36,19 +37,22 @@ export function recalculateSnapshot(item,rooms){
 
 // Explicitly chosen snapshots are additive only. This is not pooled optimization or inventory reservation.
 export function procurementSummary(project,selectedIds){
- const selected=new Set(selectedIds),groups=new Map(),warnings=[],excluded=[];let total=0;
+ const selected=new Set(selectedIds),groups=new Map(),warnings=[],excluded=[];let totalCents=0n;
+ const maxCents=BigInt(Number.MAX_SAFE_INTEGER);const groupAmounts=new Map();
+ const cents=a=>(a.n*200n+a.d)/(2n*a.d);
  for(const item of project.items){if(!selected.has(item.id))continue;
   if(completedSnapshot(project,item.id)){excluded.push(item.id);warnings.push('A completed cut snapshot was excluded from the material order.');continue}
   if(isStale(item,project.rooms)){excluded.push(item.id);warnings.push('A stale snapshot was excluded. Recalculate it before ordering.');continue}
   if(!Array.isArray(item.materials)||!item.materials.length){warnings.push('A selected snapshot has no structured material order lines.');continue}
   for(let i=0;i<item.materials.length;i++){let m=item.materials[i];if(!m||typeof m.sku!=='string'||!m.sku.trim()||m.sku.length>40||typeof m.spec!=='string'||!m.spec.trim()||m.spec.length>160||!['panels','packages','ft²','bags','containers','yd³','pieces','short ton'].includes(m.unit)||!Number.isFinite(m.quantity)||m.quantity<0||m.quantity>1e12||(!['ft²','yd³','short ton'].includes(m.unit)&&!Number.isSafeInteger(m.quantity))||!Number.isFinite(m.unitPrice)||m.unitPrice<0||!Number.isFinite(m.cost)||m.cost<0||Math.abs(m.cost-m.quantity*m.unitPrice)>1e-7*Math.max(1,m.cost)){warnings.push('An invalid material line was excluded. Recalculate the snapshot.');continue}
    const key=JSON.stringify(m.explicitSku===true?[m.sku,m.spec,m.unit,m.unitPrice]:[item.id,i,m.sku,m.spec,m.unit,m.unitPrice]);
-   let line=groups.get(key);const amount=m.quantity*m.unitPrice,nextQty=(line?.quantity??0)+m.quantity,nextCost=(line?.cost??0)+amount,nextTotal=total+amount;if(![amount,nextQty,nextCost,nextTotal].every(Number.isFinite)){warnings.push('A material line exceeded the supported numeric range and was excluded. Split the order or correct its inputs.');continue}
+   let line=groups.get(key);const previous=groupAmounts.get(key),quantity=add(previous?.quantity??decimal(0),decimal(m.quantity)),nextQty=Number(quantity.n)/Number(quantity.d),nextCents=cents(mul(quantity,decimal(m.unitPrice))),nextTotal=totalCents-(previous?.cents??0n)+nextCents;
+   if(!Number.isFinite(nextQty)||nextCents>maxCents||nextTotal>maxCents){warnings.push('A material line exceeded the supported numeric range and was excluded. Split the order or correct its inputs.');continue}
    if(!line){line={sku:m.sku,spec:m.spec,unit:m.unit,unitPrice:m.unitPrice,quantity:0,cost:0,sources:0,explicitSku:m.explicitSku===true};groups.set(key,line)}
-   line.quantity=nextQty;line.cost=nextCost;line.sources++;total=nextTotal;
+   groupAmounts.set(key,{quantity,cents:nextCents});line.quantity=nextQty;line.cost=Number(nextCents)/100;line.sources++;totalCents=nextTotal;
   }
  }
- let lines=[...groups.values()];return {lines,total,warnings:[...new Set(warnings)],excluded};
+ let lines=[...groups.values()];return {lines,total:Number(totalCents)/100,warnings:[...new Set(warnings)],excluded};
 }
 
 export function snapshotState(project,item,selectedIds){
