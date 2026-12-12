@@ -66,3 +66,6 @@ Core pages add 15 practical Q&A sections and scoped external references (NIST me
 
 ## V3.5 delivery hardening
 Add release host-specific noindex for Pages aliases per Cloudflare documented URL-pattern syntax, build-info revision marker, local favicon, remove calculator JS on 12 static pages, update accurate privacy and contact copy. Static compressed asset budgets, 14 additional mobile route checks and a read-only public preview probe (no secret, no assertion of deployment success if network fails). Runbook documents custom domain redirects, origin-local storage backup, launch verification and rollback. No indexing activation or advertising; no independent professional certification or live CWV claim.
+
+## V3.6 live delivery evidence
+Read-only public preview browser audit on pull request/manual CI: 47 mobile routes and six desktop routes, fresh browser contexts, version comparison against expected public commit, response headers, overflow, runtime errors and local-only requests. Lab navigation timing and observed layout shifts are diagnostic, not Lighthouse or field CWV. Reports and key screenshots retained for seven days. Network failure is reported rather than treated as proof of deployment or an unrelated build failure. No additional scheduled task, paid service or runtime dependency.

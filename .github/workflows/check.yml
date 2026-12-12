@@ -40,10 +40,20 @@ jobs:
   public-preview-probe:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/probe-public-preview.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: node scripts/audit-public-browser.mjs
+        env:
+          EXPECTED_PUBLIC_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-browser-audit
+          path: public-audit
+          retention-days: 7
