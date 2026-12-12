@@ -105,10 +105,10 @@ export const guides = {
   ],
   "paver-calculator": [
     "Count material positions, not just area",
-    "Enter the patio rectangle, paver face dimensions and internal joint width. Compare straight and half-pitch running bond, with optional rotation.",
+    "Enter the patio rectangle, paver face dimensions and internal joint width. Compare straight, half-pitch running bond and compatible basket weave, with optional rotation.",
     "A 30 × 12 in rectangle with 12 × 6 in pavers, zero joints and no allowance, uses six conservative positions in one direction and five when rotated.",
     "Are offcuts reused?",
-    "No. One whole paver is reserved for each clipped position. Base volume uses the measured area and entered depth; it does not assess site drainage.",
+    "The default reserves one paver per clipped position. Optional pairing combines two compatible straight edge cuts if both pieces plus two saw kerfs fit the same stock. Corner pieces and irregular shapes remain separate. Base volume uses measured area and entered depth, not a drainage design.",
     "paver"
   ],
   "sod-calculator": [
