@@ -203,11 +203,10 @@ function linearOrder(v,bins){
  return [...groups.values()].map(g=>orderLine(v,'Linear stock',g.length+' in stock','pieces',g.count,g.price));
 }
 function trimTakeoff(v){
- const stock=pos(v.stock)*12;
- if((v.trimMode??'measure')==='measure'){const a=net(2*(num(v.l)+num(v.w)),num(v.open)),adjusted=waste(a,v.waste),lower=ceil(adjusted/(stock/12));return {rows:rows(['Net trim',a,'ft'],['Allowance included',adjusted,'ft'],['Stock quantity lower bound',lower,'pieces']),diagram:{type:'room',length:num(v.l),width:num(v.w)},note:'Quantity is a length lower bound, not a feasible cut plan. No purchase order is generated.'};}
+ if((v.trimMode??'measure')==='measure'){const stock=pos(v.stock)*12;const a=net(2*(num(v.l)+num(v.w)),num(v.open)),adjusted=waste(a,v.waste),lower=ceil(adjusted/(stock/12));return {rows:rows(['Net trim',a,'ft'],['Allowance included',adjusted,'ft'],['Stock quantity lower bound',lower,'pieces']),diagram:{type:'room',length:num(v.l),width:num(v.w)},note:'Quantity is a length lower bound, not a feasible cut plan. No purchase order is generated.'};}
  if(v.trimMode==='budget'){let length=num(v.budgetLength),material=waste(length,v.waste)*num(v.trimMaterialRate),labor=length*num(v.trimLaborRate),extras=num(v.trimExtra);return {rows:rows(['Measured trim',length,'ft'],['Material budget',material,'USD'],['Installation labor',labor,'USD'],['Separate costs',extras,'USD'],['Estimated total',material+labor+extras,'USD'],...(length>0?[['Cost per measured foot',(material+labor+extras)/length,'USD/ft']]:[])),note:'User-entered linear-foot rates; material allowance applies once, labor uses measured length. Enter measured baseboard, door casing or window casing lengths. Not a stock cut plan or a purchase order.'};}
  if(v.trimMode!=='cuts')throw Error('Choose measurement, budget or explicit cuts.');
- const pieces=parseList(v.trimCuts),kerf=num(v.kerf),price=num(v.price);let q=cutPlan(pieces,[{length:stock,price,count:null}],kerf);
+ const stock=pos(v.stock)*12,pieces=parseList(v.trimCuts),kerf=num(v.kerf),price=num(v.price);let q=cutPlan(pieces,[{length:stock,price,count:null}],kerf);
  let total=pieces.reduce((a,b)=>a+b,0)/12;
  return {rows:rows(['Explicit cut length',total,'ft'],['New stock pieces',q.bins.length,'pieces'],['New purchase cost',q.cost,'USD'],['Remaining material',q.bins.reduce((s,b)=>s+b.left,0),'in']),cuts:q.bins,materials:[orderLine(v,'Trim board',pos(v.stock)+' ft stock','pieces',q.bins.length,price)],note:'Explicit cuts only; room perimeter and allowance fields are not included. Add extra cuts explicitly. No corner joint geometry or installation certification. '+(q.optimal?'Bounded search completed for this model.':'Feasible heuristic; optimality not proven.')};
 }
