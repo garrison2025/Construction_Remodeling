@@ -28,3 +28,5 @@ for(const t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','ut
 for(let p of ['about','contact','methodology','terms','privacy','diagrams','measurement','cost-estimators','interior','exterior','insulation','landscaping']){let html=await readFile('dist/'+p+'/index.html','utf8');assert.ok(!html.includes('src="/assets/app.mjs"'),p);assert.ok(html.includes('href="/assets/favicon.svg"'),p)}console.log('12 static pages do not load calculator JavaScript.');
 
 for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8');let expected=visibleFields(t,Object.fromEntries(t.fields.map(f=>[f.id,f.value])));let actual=[...html.matchAll(/<label class="field" data-field="([^"]+)"( hidden)?>/g)].filter(m=>!m[2]).map(m=>m[1]);assert.deepEqual(actual,expected,t.slug);assert.ok(html.includes('class="result-main"'),t.slug)}console.log('Static initial form visibility and default results verified for all 33 tools.');
+
+for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8');assert.ok(html.includes('class="parameter-group"'),t.slug)}console.log('Task-first parameter groups verified for all 33 calculators.');
