@@ -84,7 +84,7 @@ export const pageSEO = {
     "serp": "PENDING_LIVE_SERP"
   },
   "/drop-ceiling-calculator/": {
-    "title": "Drop Ceiling Calculator – Tiles & Grid Layout",
+    "title": "Drop Ceiling Calculator – Tiles & Grid Material Estimate",
     "primaryKeyword": "drop ceiling calculator",
     "candidateCount": 11,
     "indexPolicy": "CONDITIONAL_INDEX",
@@ -147,7 +147,7 @@ export const pageSEO = {
     "serp": "PENDING_LIVE_SERP"
   },
   "/square-footage-calculator/": {
-    "title": "Square Footage Calculator – Rectangular Area & Deductions",
+    "title": "Square Footage Calculator – Room Shapes & Area Deductions",
     "primaryKeyword": "room square footage calculator",
     "candidateCount": 12,
     "indexPolicy": "CONDITIONAL_INDEX",

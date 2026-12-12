@@ -60,7 +60,7 @@ export const guides = {
     "Enter room dimensions and usable roll width. Compare the two parallel strip directions only if the product permits them. A straight repeat rounds each cut length upward.",
     "A 14 × 10 ft room with a 12 ft roll requires 168 ft² in one direction and 240 ft² in the other, before allowances.",
     "Does auto mode optimize all seams and patterns?",
-    "No. It does not handle stairs, end seams, drop-match repeats or nap constraints. Padding and labor use measured floor area; carpet material uses purchased roll area.",
+    "No. Rectangular auto mode compares two parallel strip directions, not all seam and pattern options. A separate stair mode estimates identical straight closed-riser steps; landings, winders, drop-match patterns and installer-specific seams remain outside the model.",
     "carpet"
   ],
   "exterior-paint-calculator": [
@@ -92,7 +92,7 @@ export const guides = {
     "Measure the room and actual tile dimensions. Balanced borders place matching cuts on opposite sides when the dimensions are not exact multiples.",
     "A 9 × 5 ft room with 4 × 2 ft tiles has nine positions; balanced borders are 2.5 ft and 1.5 ft along the two axes.",
     "Does this calculate the complete suspension system?",
-    "No. It estimates tile positions and perimeter trim; main runners, cross tees, hangers and structural requirements are outside this model.",
+    "Not for every ceiling. Tile mode estimates panel positions and perimeter trim; optional system mode estimates selected main beams, cross tees, wall molding and hanger hardware for supported exact-bay layouts. Suspension design and load requirements remain outside the model.",
     "ceiling"
   ],
   "recessed-lighting-calculator": [
@@ -132,7 +132,7 @@ export const guides = {
     "Use the actual sloped length, not horizontal run, and the effective cover width after laps. Round panel count per rectangular plane. Distinct lengths and prices stay separate.",
     "A 24 ft eave at 36 in effective panel width needs eight full-length panels for that slope.",
     "Can panels be joined end to end?",
-    "The model assumes full-length panels. End laps, openings, flashing and structural suitability are not included.",
+    "The panel model assumes full-length panels. Optional accessory mode estimates separately measured ridge and flashing quantities from entered coverage; end laps, opening cuts and structural suitability are not designed.",
     "metal"
   ],
   "roofing-calculator": [
@@ -160,11 +160,11 @@ export const guides = {
     "gutter"
   ],
   "square-footage-calculator": [
-    "Measure rectangular net area",
+    "Measure net area by shape",
     "Multiply length by width in feet and subtract any measured, non-overlapping excluded area. Square yards are net square feet divided by nine.",
     "A 16 × 12 ft rectangle gives 192 ft², or about 21.33 yd², before deductions.",
     "Can I enter a whole irregular floor?",
-    "This mode accepts a rectangle and a total deduction. Divide irregular shapes into non-overlapping rectangles and sum their areas separately.",
+    "Use the available shape or multi-region mode for supported rectangles, triangles, circles and other listed shapes. Enter independent non-overlapping regions and deductions; arbitrary outlines require separate measurement.",
     "area"
   ],
   "trim-calculator": [
