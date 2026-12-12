@@ -1,8 +1,9 @@
 import {roomGeometry,roomValues,isStale} from './project.mjs';
 import {catalog} from './engine.mjs';
-// Model precisely the engine's edge-start, zero-joint grid; no reuse or alternate patterns.
+// Layout geometry comes from the numeric engine; fallback supports legacy diagrams.
 export function gridCells(d,inputs,slug,limit=1000){
  if(d.type!=='grid')return null;
+ if(Object.hasOwn(d,'cells'))return {cells:d.cells&&d.cells.length<=limit?d.cells:null,columns:d.x,rows:d.y};
  const a=slug==='paver-calculator'?Number(inputs.pl)/12:Number(inputs.tl);
  const b=slug==='paver-calculator'?Number(inputs.pw)/12:Number(inputs.tw);
  const {x,y,length,width}=d;
