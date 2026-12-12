@@ -51,6 +51,9 @@ jobs:
       - run: node scripts/audit-public-browser.mjs
         env:
           EXPECTED_PUBLIC_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+      - name: One-time domain registry shortlist
+        if: github.head_ref == 'v3-7-release-verification'
+        run: node scripts/check-domain-rdap.mjs buildcalcstudio.com remodelcalcstudio.com constructioncalcstudio.com remodelcalc.com remodelingcalc.com remodeltoolkit.com buildtakeoff.com remodelcalculatortools.com
       - uses: actions/upload-artifact@v4
         if: always()
         with:
