@@ -22,10 +22,14 @@ try{
  if(yes){let m=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);assert.ok(m,path);let json=JSON.parse(m[1]);assert.equal(json['@context'],'https://schema.org');assert.ok(json['@graph'].some(x=>x['@type']==='WebPage'&&x.url===origin+path));count++}else assert.ok(headers.includes(path+'\n  X-Robots-Tag: noindex'));
  }
  assert.equal(count,46);
+ assert.ok(headers.includes("script-src 'self' https://static.cloudflareinsights.com"));
+ assert.ok(headers.includes("connect-src 'self' https://cloudflareinsights.com"));
+ assert.ok(!headers.includes("'unsafe-inline'")&&!headers.includes("'unsafe-eval'"));
+ const privacy=await readFile('dist/privacy/index.html','utf8');assert.ok(privacy.includes('Cloudflare Web Analytics'));
  const home=await readFile('dist/index.html','utf8'),contact=await readFile('dist/contact/index.html','utf8');
  assert.ok(home.includes('Construction Calculator Online – 33 Free Building Tools'));
  assert.ok(home.includes('<h1>Free Online<br>Construction <em>Calculators</em></h1>'));
  assert.ok(contact.includes('href="mailto:contact@constructioncalculatoronline.com"'));
  assert.ok(!headers.includes('/diagrams/\n  X-Robots-Tag: noindex'));const missing=await readFile('dist/404.html','utf8');assert.ok(missing.includes('noindex,nofollow'));assert.ok(missing.includes('LOCAL / FREE'));assert.ok(!/Development preview ·|DEVELOPMENT PREVIEW|PREVIEW · V2/.test(missing));console.log('Release simulation verified: 46 canonicals, sitemap URLs and valid JSON-LD; project and 404 remain noindex.');
 }finally{execFileSync(process.execPath,['scripts/build.mjs'],{env:{...process.env,SITE_INDEXING:'disabled',SITE_CANONICAL_ORIGIN:''},stdio:'inherit'})}
-const preview=await readFile('dist/index.html','utf8');assert.ok(preview.includes('DEVELOPMENT PREVIEW'));assert.ok(preview.includes('noindex,nofollow'));await assert.rejects(stat('dist/sitemap.xml'));console.log('Preview restored; no sitemap or canonical domain deployed.');
+const preview=await readFile('dist/index.html','utf8');assert.ok(preview.includes('DEVELOPMENT PREVIEW'));assert.ok(preview.includes('noindex,nofollow'));await assert.rejects(stat('dist/sitemap.xml'));const previewHeaders=await readFile('dist/_headers','utf8');assert.ok(previewHeaders.includes("connect-src 'none'"));assert.ok(!previewHeaders.includes('cloudflareinsights.com'));console.log('Preview restored; no sitemap or canonical domain deployed.');
