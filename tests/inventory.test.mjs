@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {addStock,removeStock,inventoryState,pooledPlan,finishPlan,completedSnapshot,validateInventory,snapshotDemand} from '../src/inventory.mjs';
+import {emptyProject,validateImport} from '../src/project.mjs';
+import {procurementSummary} from '../src/planning.mjs';
+const snap=(id,cuts,patch={})=>({id,tool:'trim-calculator',title:'Trim',inputs:{trimMode:'cuts',sku:'T',trimCuts:cuts,kerf:.125,...patch},rows:[],materials:[{sku:'T',spec:'Trim',unit:'pieces',quantity:1,unitPrice:10,cost:10,explicitSku:true}]});
+const settings={length:96,price:10,min:1},date='2026-12-12T00:00:00Z';
+const start=()=>addStock({...emptyProject(),items:[snap('a','60 in'),snap('b','34 in')]},{family:'trim-calculator',sku:'T',length:96,qty:1},'stock');
+test('old projects have empty inventory and remain importable',()=>{let p=emptyProject();assert.equal(inventoryState(p).stock.length,0);assert.equal(validateImport(p),p)});
+test('combined cuts share physical stock without purchase',()=>{let p=start(),q=pooledPlan(p,['a','b'],settings);assert.equal(q.bins.length,1);assert.equal(q.purchased,0);assert.equal(q.bins[0].left,1.75);assert.equal(q.cost,0);assert.equal(inventoryState(p).stock.length,1)});
+test('completion consumes physical stock and records exact remainder',()=>{let p=start(),q=pooledPlan(p,['a','b'],settings),r=finishPlan(p,q,'job',date);assert.equal(r.inventory.stock.length,1);assert.equal(r.inventory.stock[0].length,1.75);assert.equal(r.inventory.jobs[0].existing,1);assert.equal(completedSnapshot(r,'a'),true);assert.throws(()=>finishPlan(r,q,'again',date));assert.equal(procurementSummary(r,['a','b']).lines.length,0)});
+test('subsequent job uses saved offcut',()=>{let p=start(),r=finishPlan(p,pooledPlan(p,['a','b'],settings),'job',date);r.items.push(snap('c','1.5 in'));let q=pooledPlan(r,['c'],settings);assert.equal(q.purchased,0);let z=finishPlan(r,q,'job2',date);assert.equal(z.inventory.stock.length,0)});
+test('changed stock invalidates preview even when unrelated',()=>{let p=start(),q=pooledPlan(p,['a','b'],settings),r=addStock(p,{family:'trim-calculator',sku:'Other',length:20,qty:1},'other');assert.throws(()=>finishPlan(r,q,'job',date))});
+test('changed source demand invalidates preview',()=>{let p=start(),q=pooledPlan(p,['a','b'],settings);p.items[0].inputs.trimCuts='59 in';assert.throws(()=>finishPlan(p,q,'job',date))});
+test('distinct SKU or kerf and stale room rejected',()=>{let p=start();p.items[0].inputs.sku='OTHER';assert.throws(()=>pooledPlan(p,['a','b'],settings));p.items[0].inputs.sku='T';p.items[0].inputs.kerf=.25;assert.throws(()=>pooledPlan(p,['a','b'],settings));p.items[0].roomId='deleted';p.items[0].roomRevision=1;assert.equal(snapshotDemand(p,p.items[0]),null)});
+test('other SKU inventory not consumed and new purchase generates remainder',()=>{let p=start();p.items=[snap('c','40 in',{sku:'OTHER'})];let q=pooledPlan(p,['c'],settings);assert.equal(q.purchased,1);let r=finishPlan(p,q,'job',date);assert.equal(r.inventory.stock.length,2);assert.equal(r.inventory.stock.find(s=>s.sku==='OTHER').length,55.875)});
+test('import rejects duplicate physical stock and completed source IDs',()=>{let p=start();assert.throws(()=>validateInventory({...p.inventory,stock:[p.inventory.stock[0],p.inventory.stock[0]]}));let r=finishPlan(p,pooledPlan(p,['a','b'],settings),'job',date);assert.throws(()=>validateInventory({...r.inventory,jobs:[r.inventory.jobs[0],{...r.inventory.jobs[0],id:'other'}]}));assert.equal(validateImport(r),r)});
+test('stock removal is explicit and cannot repeat',()=>{let p=start(),r=removeStock(p,'stock:0');assert.equal(r.inventory.stock.length,0);assert.throws(()=>removeStock(r,'stock:0'))});

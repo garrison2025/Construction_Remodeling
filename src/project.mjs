@@ -1,3 +1,4 @@
+import {validateInventory} from './inventory.mjs';
 const DB='build-studio-projects',STORE='state',KEY='active';
 export function emptyProject(){return {version:2,name:'My renovation',selectedRoom:null,rooms:[],items:[]}}
 let dbPromise;
@@ -16,4 +17,4 @@ default:return null}}
 export function isStale(item,rooms){if(!item.roomId)return false;let r=rooms.find(x=>x.id===item.roomId);return !r||r.revision!==item.roomRevision}
 export function validateImport(d){if(!d||d.version!==2||typeof d.name!=='string'||d.name.length>100||!Array.isArray(d.rooms)||!Array.isArray(d.items)||d.rooms.length>100||d.items.length>1000)throw Error('Invalid project file.');let ids=new Set;for(let r of d.rooms){if(typeof r.id!=='string'||ids.has(r.id)||typeof r.name!=='string'||r.name.length>100||!Number.isSafeInteger(r.revision)||r.revision<1)throw Error('Invalid room record.');ids.add(r.id);roomGeometry(r)}
  let itemIds=new Set;for(let i of d.items){if(typeof i.id!=='string'||itemIds.has(i.id)||typeof i.tool!=='string'||typeof i.title!=='string'||!Array.isArray(i.rows)||i.rows.length>100||i.rows.some(r=>typeof r.label!=='string'||typeof r.unit!=='string'||!Number.isFinite(r.value)||r.value<0))throw Error('Invalid calculation snapshot.');itemIds.add(i.id)}
- if(d.selectedRoom!==null&&!ids.has(d.selectedRoom))throw Error('Invalid selected room.');return d}
+ if(d.selectedRoom!==null&&!ids.has(d.selectedRoom))throw Error('Invalid selected room.');if(d.inventory!==undefined)validateInventory(d.inventory);return d}
