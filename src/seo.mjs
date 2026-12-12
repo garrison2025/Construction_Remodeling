@@ -1,8 +1,15 @@
 export const pageSEO = {
   "/": {
-    "title": "Construction Calculator Online – 33 Free Building & Remodeling Tools",
+    "title": "Construction Calculator Online – 33 Free Building Tools",
     "primaryKeyword": "construction calculator online",
-    "supplementalKeywords": ["construction calculator", "construction calculators", "construction calculator online free", "free online construction calculator", "online construction calculator", "builders calculator online"],
+    "supplementalKeywords": [
+      "construction calculator",
+      "construction calculators",
+      "construction calculator online free",
+      "free online construction calculator",
+      "online construction calculator",
+      "builders calculator online"
+    ],
     "candidateCount": 1,
     "indexPolicy": "CONDITIONAL_INDEX",
     "serp": "PENDING_LIVE_SERP"
@@ -141,7 +148,7 @@ export const pageSEO = {
     "serp": "PENDING_LIVE_SERP"
   },
   "/gutter-installation-cost-calculator/": {
-    "title": "Gutter Installation Cost Calculator – Lengths & Replacement Cost",
+    "title": "Gutter Installation Cost Calculator – Replacement Estimate",
     "primaryKeyword": "cost for gutter replacement",
     "candidateCount": 8,
     "indexPolicy": "CONDITIONAL_INDEX",
@@ -288,7 +295,7 @@ export const pageSEO = {
     "serp": "PENDING_LIVE_SERP"
   },
   "/methodology/": {
-    "title": "Calculation Methods & Sources – Construction Calculator Studio",
+    "title": "Calculation Methods & Sources – Build Studio",
     "primaryKeyword": "",
     "candidateCount": 0,
     "indexPolicy": "CONDITIONAL_INDEX",
@@ -326,7 +333,7 @@ export const pageSEO = {
     "title": "Construction Diagram Library – Measurement & Materials",
     "primaryKeyword": "",
     "candidateCount": 0,
-    "indexPolicy": "NOINDEX",
+    "indexPolicy": "CONDITIONAL_INDEX",
     "serp": "PENDING_LIVE_SERP"
   }
 };
