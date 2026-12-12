@@ -1,0 +1,22 @@
+import {execFileSync} from 'node:child_process';
+import {readFile,stat} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {pageSEO} from '../src/seo.mjs';
+import {releaseConfig} from '../src/release-seo.mjs';
+const origin='https://example.com';
+const env={...process.env,SITE_INDEXING:'enabled',SITE_CANONICAL_ORIGIN:origin,CF_PAGES_BRANCH:'main'};
+assert.throws(()=>releaseConfig({...env,SITE_CANONICAL_ORIGIN:'https://construction-remodeling.pages.dev'}));
+assert.throws(()=>releaseConfig({...env,SITE_CANONICAL_ORIGIN:'http://example.com'}));
+assert.equal(releaseConfig({...env,CF_PAGES_BRANCH:'preview'}).enabled,false);
+assert.equal(releaseConfig({}).enabled,false);
+try{
+ execFileSync(process.execPath,['scripts/build.mjs'],{env,stdio:'inherit'});
+ let count=0,xml=await readFile('dist/sitemap.xml','utf8'),headers=await readFile('dist/_headers','utf8'),robots=await readFile('dist/robots.txt','utf8');
+ assert.equal((xml.match(/<loc>/g)||[]).length,45);assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));assert.ok(!headers.includes('/*\n  X-Robots-Tag: noindex'));
+ for(let [path,meta] of Object.entries(pageSEO)){let html=await readFile('dist'+path+'index.html','utf8'),yes=meta.indexPolicy==='CONDITIONAL_INDEX';
+ assert.equal(html.includes('content="index,follow"'),yes,path);assert.equal(xml.includes('<loc>'+origin+path+'</loc>'),yes,path);assert.equal(html.includes('rel="canonical" href="'+origin+path+'"'),yes,path);
+ if(yes){let m=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);assert.ok(m,path);let json=JSON.parse(m[1]);assert.equal(json['@context'],'https://schema.org');assert.ok(json['@graph'].some(x=>x['@type']==='WebPage'&&x.url===origin+path));count++}else assert.ok(headers.includes(path+'\n  X-Robots-Tag: noindex'));
+ }
+ assert.equal(count,45);assert.ok((await readFile('dist/404.html','utf8')).includes('noindex,nofollow'));console.log('Release simulation verified: 45 canonicals, sitemap URLs and valid JSON-LD; project, diagrams and 404 remain noindex.');
+}finally{execFileSync(process.execPath,['scripts/build.mjs'],{env:{...process.env,SITE_INDEXING:'disabled',SITE_CANONICAL_ORIGIN:''},stdio:'inherit'})}
+await assert.rejects(stat('dist/sitemap.xml'));console.log('Preview restored; no sitemap or canonical domain deployed.');
