@@ -2,6 +2,8 @@ import {readFile,readdir,stat} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {catalog} from '../src/engine.mjs';
 import {pageSEO} from '../src/seo.mjs';
+import {guides} from '../src/guides.mjs';
+import {diagramFor} from '../src/diagrams.mjs';
 const dirs=(await readdir('dist',{withFileTypes:true})).filter(d=>d.isDirectory()&&d.name!=='assets');assert.equal(dirs.length,46);
 let paths=['dist/index.html','dist/404.html',...dirs.map(d=>'dist/'+d.name+'/index.html')];
 for(let p of paths){let html=await readFile(p,'utf8');assert.ok(html.includes('noindex,nofollow'),p);assert.equal((html.match(/<h1>/g)||[]).length,1,p);for(let m of html.matchAll(/href="(\/[^"#]*)"/g)){let target=m[1];if(target.startsWith('/assets/'))await stat('dist'+target);else await stat('dist'+target+'index.html')}}
@@ -11,3 +13,5 @@ assert.equal(Object.keys(pageSEO).length,47);assert.equal(Object.values(pageSEO)
 for(let [route,meta] of Object.entries(pageSEO)){let html=await readFile('dist'+route+'index.html','utf8');assert.ok(html.includes('<meta property="og:title"'),route);assert.ok(html.includes('<meta name="description"'),route);assert.ok(!html.includes('rel="canonical"'),route);assert.ok(html.includes('noindex,nofollow'),route)}
 console.log('47 SEO records, 639 research-candidate count, unique titles, descriptions, social metadata and noindex verified. No canonical domain or sitemap selected.');
 console.log('47 candidate routes and 404: paths, H1, internal links and preview indexing checks passed.');
+
+assert.equal(Object.keys(guides).length,33);let svgFiles=[];for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8'),p='dist/assets/'+t.slug+'.svg',svg=await readFile(p,'utf8');assert.ok(html.includes('class="tool-guide"'),t.slug);assert.ok(html.includes('/assets/'+t.slug+'.svg'));assert.equal(svg,diagramFor(t).svg);assert.ok(svg.includes('<title>')&&svg.includes('<desc>'));assert.ok(!/<script|onload=|foreignObject/i.test(svg));svgFiles.push(svg)}assert.equal(new Set(svgFiles).size,33);let library=await readFile('dist/diagrams/index.html','utf8');assert.equal((library.match(/<figure>/g)||[]).length,33);console.log('33 dedicated guides, 33 original SVG files and diagram library links verified.');
