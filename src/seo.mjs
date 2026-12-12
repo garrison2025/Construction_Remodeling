@@ -1,7 +1,8 @@
 export const pageSEO = {
   "/": {
-    "title": "Construction & Remodeling Calculators – Material Takeoff & Estimates",
-    "primaryKeyword": "builders calculator online",
+    "title": "Construction Calculator Online – 33 Free Building & Remodeling Tools",
+    "primaryKeyword": "construction calculator online",
+    "supplementalKeywords": ["construction calculator", "construction calculators", "construction calculator online free", "free online construction calculator", "online construction calculator", "builders calculator online"],
     "candidateCount": 1,
     "indexPolicy": "CONDITIONAL_INDEX",
     "serp": "PENDING_LIVE_SERP"

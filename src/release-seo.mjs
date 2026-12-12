@@ -1,8 +1,11 @@
 import {pageSEO} from './seo.mjs';
-// No implicit production activation; preview branch builds always remain unindexed.
+// Owner confirmed the production domain on 2026-12-12. Default to release only in Cloudflare Pages main builds; explicit disabled remains the rollback switch.
+export const productionOrigin='https://constructioncalculatoronline.com';
+export const contactEmail='contact@constructioncalculatoronline.com';
 export function releaseConfig(env={}){
- if(env.SITE_INDEXING!=='enabled'||(env.CF_PAGES_BRANCH&&env.CF_PAGES_BRANCH!=='main'))return {enabled:false,origin:null};
- const raw=env.SITE_CANONICAL_ORIGIN;
+ const production=env.CF_PAGES==='1'&&env.CF_PAGES_BRANCH==='main';
+ if((env.SITE_INDEXING??(production?'enabled':'disabled'))!=='enabled'||(env.CF_PAGES_BRANCH&&env.CF_PAGES_BRANCH!=='main')||(env.CF_PAGES==='1'&&!production))return {enabled:false,origin:null};
+ const raw=env.SITE_CANONICAL_ORIGIN??(production?productionOrigin:undefined);
  if(typeof raw!=='string'||!/^https:\/\/[a-z0-9.-]+$/i.test(raw))throw Error('SITE_CANONICAL_ORIGIN must be an HTTPS custom-domain origin without trailing slash.');
  let u=new URL(raw),h=u.hostname;
  if(!h.includes('.')||h.endsWith('.pages.dev')||h.endsWith('.localhost')||/^\d+\.\d+\.\d+\.\d+$/.test(h)||h==='pages.dev'||h.endsWith('.invalid'))throw Error('Set a real custom-domain origin for release.');
@@ -22,4 +25,4 @@ export function schemaFor(cfg,path,entry,tool,categoryName,description){
 }
 export function sitemap(cfg){if(!cfg.enabled)return null;return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(pageSEO).filter(p=>indexable(cfg,p)).map(p=>'  <url><loc>'+cfg.origin+p+'</loc></url>').join('\n')+'\n</urlset>\n'}
 export function robots(cfg){return 'User-agent: *\nAllow: /\n'+(cfg.enabled?'Sitemap: '+cfg.origin+'/sitemap.xml\n':'')}
-export function robotsHeaders(cfg){return cfg.enabled?['https://:project.pages.dev/*','https://:version.:project.pages.dev/*','/project','/project/','/project/*','/diagrams','/diagrams/','/diagrams/*','/404.html'].map(p=>p+'\n  X-Robots-Tag: noindex, nofollow\n').join(''):'/*\n  X-Robots-Tag: noindex, nofollow\n'}
+export function robotsHeaders(cfg){return cfg.enabled?['https://:project.pages.dev/*','https://:version.:project.pages.dev/*','https://www.constructioncalculatoronline.com/*','/project','/project/','/project/*','/diagrams','/diagrams/','/diagrams/*','/404.html'].map(p=>p+'\n  X-Robots-Tag: noindex, nofollow\n').join(''):'/*\n  X-Robots-Tag: noindex, nofollow\n'}

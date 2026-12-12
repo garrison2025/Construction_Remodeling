@@ -2,10 +2,14 @@ import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pageSEO} from '../src/seo.mjs';
 import {catalog} from '../src/engine.mjs';
-const origin='https://construction-remodeling.pages.dev';
+import {productionOrigin} from '../src/release-seo.mjs';
+const previewOrigin='https://construction-remodeling.pages.dev';
 const expected=process.env.EXPECTED_PUBLIC_SHA||null;
-let build=null,buildError=null;
-try{let r=await fetch(origin+'/build-info.json',{signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-store'});if(r.ok)build=await r.json();else buildError='HTTP '+r.status}catch(e){buildError=e.message}
+let origin=productionOrigin,build=null,buildError=null,originProbes=[];
+for(const candidate of [productionOrigin,previewOrigin]){
+ try{let r=await fetch(candidate+'/build-info.json',{signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-store'});if(r.ok){const marker=await r.json();if(marker.mode==='release'||marker.mode==='preview'){origin=candidate;build=marker;originProbes.push({origin:candidate,mode:marker.mode,revision:marker.revision});break;}throw Error('Unexpected build marker');}throw Error('HTTP '+r.status);}catch(e){originProbes.push({origin:candidate,error:e.message});}
+}
+if(!build)buildError=originProbes.map(p=>p.origin+': '+p.error).join('; ');
 const paths=Object.keys(pageSEO),tools=new Set(catalog.map(t=>'/'+t.slug+'/'));
 const results=[],failures=[];
 const soffitPath='/soffit-fascia-calculator/';
@@ -29,7 +33,7 @@ async function inspect(path,width){
   if(visualPaths.has(path))await page.screenshot({path:'public-audit/'+(path==='/'?'home':path.split('/')[1])+'-'+width+'.png'});
  }catch(e){r.error=e.message}
  r.pageErrors=errors;r.externalRequests=external;r.failedRequests=failed;
- r.ok=!r.error&&r.status===200&&r.finalUrl===origin+path&&r.h1===1&&r.lang==='en'&&!r.overflow&&!r.calculatorErrors&&!!r.headers?.csp&&r.headers?.nosniff==='nosniff'&&/noindex/i.test(r.headers?.robots||'')&&/noindex/i.test(r.metaRobots||'')&&!errors.length&&!external.length&&!failed.length;
+ r.ok=!r.error&&r.status===200&&r.finalUrl===origin+path&&r.h1===1&&r.lang==='en'&&!r.overflow&&!r.calculatorErrors&&!!r.headers?.csp&&r.headers?.nosniff==='nosniff'&&(build?.mode==='release'&&origin===productionOrigin&&pageSEO[path]?.indexPolicy==='CONDITIONAL_INDEX'?!/noindex/i.test(r.headers?.robots||'')&&/^index,follow$/i.test(r.metaRobots||''):/noindex/i.test(r.headers?.robots||'')&&/noindex/i.test(r.metaRobots||''))&&!errors.length&&!external.length&&!failed.length;
  if(!r.ok)failures.push({path,width,error:r.error||'Inspect route assertions'});
  results.push(r);await context.close();
 }
@@ -41,6 +45,6 @@ try{
 const measured=results.filter(r=>Number.isFinite(r.observedCls));
 const soffit=results.filter(r=>r.path===soffitPath).map(({path,width,status,ok,observedCls,lcpMs,error})=>({path,width,status,ok,observedCls,lcpMs,error}));
 const layout={measured:measured.length,atMostPointOne:measured.filter(r=>r.observedCls<=.1).length,abovePointOne:measured.filter(r=>r.observedCls>.1).length,abovePointTwoFive:measured.filter(r=>r.observedCls>.25).length,worst:[...measured].sort((a,b)=>b.observedCls-a.observedCls).slice(0,12).map(({path,width,observedCls})=>({path,width,observedCls}))};
-let report={origin,expectedRevision:expected,build,buildError,revisionMatches:!!(expected&&build?.revision===expected),checks:results.length,passed:results.filter(r=>r.ok).length,failures,layout,soffit,results,measurement:'Fresh Chromium contexts on GitHub runner; load + 250ms observation, unthrottled, not Lighthouse or field CWV.'};
+let report={origin,originProbes,expectedRevision:expected,build,buildError,revisionMatches:!!(expected&&build?.revision===expected),checks:results.length,passed:results.filter(r=>r.ok).length,failures,layout,soffit,results,measurement:'Fresh Chromium contexts on GitHub runner; load + 250ms observation, unthrottled, not Lighthouse or field CWV.'};
 await writeFile('public-audit/report.json',JSON.stringify(report,null,2)+'\n');
-console.log('PUBLIC BROWSER SUMMARY '+JSON.stringify({build,buildError,expected,revisionMatches:report.revisionMatches,checks:report.checks,passed:report.passed,failures,layout,soffit,selected:results.filter(r=>['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].includes(r.path)).map(({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes})=>({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes}))}));
+console.log('PUBLIC BROWSER SUMMARY '+JSON.stringify({origin,originProbes,build,buildError,expected,revisionMatches:report.revisionMatches,checks:report.checks,passed:report.passed,failures,layout,soffit,selected:results.filter(r=>['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].includes(r.path)).map(({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes})=>({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes}))}));
