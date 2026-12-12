@@ -49,3 +49,20 @@ export function procurementSummary(project,selectedIds){
  }
  let lines=[...groups.values()],total=lines.reduce((sum,m)=>sum+m.cost,0);return {lines,total,warnings:[...new Set(warnings)],excluded};
 }
+
+export function snapshotState(project,item,selectedIds){
+ if(completedSnapshot(project,item.id))return 'completed';
+ if(isStale(item,project.rooms))return 'stale';
+ if(!Array.isArray(item.materials)||!item.materials.length)return 'measurement';
+ return selectedIds.has(item.id)?'selected':'ready';
+}
+export function snapshotMatches(project,item,selectedIds,filters={}){
+ let room=project.rooms.find(r=>r.id===item.roomId),tool=catalog.find(t=>t.slug===item.tool),roomKey=room?room.id:item.roomId?'@deleted':'@unlinked';
+ if(filters.room&&filters.room!==roomKey)return false;
+ if(filters.category&&filters.category!==tool?.category)return false;
+ if(filters.state&&filters.state!==snapshotState(project,item,selectedIds))return false;
+ let query=String(filters.query??'').trim().toLowerCase();
+ if(!query)return true;
+ let searchable=[item.title,item.tool,room?.name,...(Array.isArray(item.materials)?item.materials.flatMap(m=>[m?.sku,m?.spec]):[])].filter(x=>typeof x==='string').join(' ').toLowerCase();
+ return query.split(/\s+/).every(term=>searchable.includes(term));
+}

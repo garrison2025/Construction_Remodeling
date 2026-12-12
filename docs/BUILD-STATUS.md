@@ -85,3 +85,6 @@ Add printable parameter/result/material/cut worksheets and selected project purc
 
 ## V4.2 task-first UX
 Shared static/runtime field groups put setup before measurements, product/layout and prices. Structured editable shape and batch measurement rows preserve existing engine serialization, with add/remove, shape-specific fields, reset and invalid-row errors. Material quantity × price and subtotal are shown in the visual panel; default material rows render in static HTML. Updated geometry descriptions. Browser checks cover desktop/mobile entry and mode switching. No claims of all-region SERP validation, certified design, or new runtime dependencies. Existing route count and noindex unchanged.
+
+## V4.3 task pathways and snapshot filtering
+Six home task pathways with 18 direct tool links; room, category, status and text filters; explicit hidden-selection count and clear selection. Filters never change the material subtotal. Selection is session-only, not purchased/paid status. Four state tests and three browser checks. No additional routes, runtime dependencies or index activation.
