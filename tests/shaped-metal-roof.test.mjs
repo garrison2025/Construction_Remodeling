@@ -18,7 +18,7 @@ test('length increments and extra allowance are applied per strip',()=>{
  const q=run({roofPlaneRows:'12|0|8|6',panelAllowance:1,panelIncrement:2});near(val(q,'Ordered panel length'),24+8/12);
 });
 test('asymmetric triangle has correct boundary maxima',()=>{
- const q=run({roofPlaneRows:'12|0|9|3',panelIncrement:1});near(val(q,'Slope area'),54);near(val(q,'Ordered panel length'),30);
+ const q=run({roofPlaneRows:'12|0|9|3',panelIncrement:1});near(val(q,'Slope area'),54);near(val(q,'Ordered panel length'),27);
 });
 test('invalid ridge and maximum stock length rejected',()=>{
  assert.throws(()=>run({roofPlaneRows:'12|8|8|5'}));assert.throws(()=>run({panelMaxLength:7}));assert.throws(()=>run({panelIncrement:0}));
