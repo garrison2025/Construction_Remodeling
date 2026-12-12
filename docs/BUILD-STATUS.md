@@ -37,3 +37,6 @@ Ten tools extended: gravel, mulch, sod, polymeric sand, grout, stucco, fence, gu
 
 ## V2.7 remaining material-order contracts
 Siding, lap siding, pavers, ceiling tiles and light fixtures emit structured purchase lines; Linear Feet cut mode includes only newly purchased stock; Trim adds explicit feasible stock cut mode, with no order generated from the theoretical lower bound. All seven added contracts are supported in appropriate modes; measurements and installed-only estimates remain non-order results. No suspension design, electrical design certification or shared stock transaction. Existing routes/indexing unchanged.
+
+## V2.7 SEO foundation
+The V1.6 page registry is now implemented as 47 route metadata records, with source primary keyword and per-route research candidate counts totaling 639. Some titles deliberately narrow scope to implemented features. Build writes unique page titles, current tool descriptions and Open Graph text. Home H1 describes the actual site. Counts are research allocation, not proof of live SERP approval or keyword ranking. Full keyword rows remain in the V1.6 research export; no keyword stuffing. No domain/canonical/sitemap selection and all pages still noindex until release. Project/diagrams retain planned noindex policy.
