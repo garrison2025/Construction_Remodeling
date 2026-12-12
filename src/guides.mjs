@@ -60,7 +60,7 @@ export const guides = {
     "Enter room dimensions and usable roll width. Compare the two parallel strip directions only if the product permits them. A straight repeat rounds each cut length upward.",
     "A 14 × 10 ft room with a 12 ft roll requires 168 ft² in one direction and 240 ft² in the other, before allowances.",
     "Does auto mode optimize all seams and patterns?",
-    "No. Rectangular auto mode compares two parallel strip directions, not all seam and pattern options. A separate stair mode estimates identical straight closed-riser steps; landings, winders, drop-match patterns and installer-specific seams remain outside the model.",
+    "No. Rectangular auto mode compares two parallel strip directions, not all seam and pattern options. Separate stair modes estimate identical straight closed-riser steps or multiple straight flights and independently measured rectangular landings. Winders, drop-match patterns and installer-specific seams remain outside the model.",
     "carpet"
   ],
   "exterior-paint-calculator": [
@@ -92,7 +92,7 @@ export const guides = {
     "Measure the room and actual tile dimensions. Balanced borders place matching cuts on opposite sides when the dimensions are not exact multiples.",
     "A 9 × 5 ft room with 4 × 2 ft tiles has nine positions; balanced borders are 2.5 ft and 1.5 ft along the two axes.",
     "Does this calculate the complete suspension system?",
-    "Not for every ceiling. Tile mode estimates panel positions and perimeter trim; optional system mode estimates selected main beams, cross tees, wall molding and hanger hardware for supported exact-bay layouts. Suspension design and load requirements remain outside the model.",
+    "Not for every ceiling. Tile mode estimates panel positions and perimeter trim; optional system mode estimates selected main beams, cross tees, wall molding and hanger hardware for supported exact-bay layouts or 4×2 ft rectangular layouts with cut borders. Suspension design and load requirements remain outside the model.",
     "ceiling"
   ],
   "recessed-lighting-calculator": [
