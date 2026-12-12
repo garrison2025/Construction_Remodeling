@@ -84,7 +84,7 @@ export const intentSections = {
   "gravel-calculator": [
     [
       "Landscape rock and #57 stone quantities",
-      "Enter supplier-specific loose bulk density and loose-to-compacted ratio. Rock type alone is not a reliable conversion from cubic yards to tons. The price field estimates the selected material order, not complete driveway installation."
+      "Enter supplier-specific loose bulk density and loose-to-compacted ratio. Rock type alone is not a reliable conversion from cubic yards to tons. Material mode estimates the selected material order. Choose driveway / installed estimate for user-entered labor, site preparation, delivery and other costs."
     ]
   ],
   "soffit-fascia-calculator": [
@@ -108,7 +108,7 @@ export const intentSections = {
   "fence-cost-calculator": [
     [
       "Fence replacement estimates",
-      "Use section, post, gate and labor prices for the chosen fence system. The model does not calculate chain-link rolls, concrete footings or specialized deer-fence installation specifications."
+      "Use section, post, gate and labor prices for the chosen fence system. Select the chain link mode for straight mesh runs, posts and rails; concrete footing design and specialized deer-fence specifications remain outside the model."
     ]
   ],
   "paver-calculator": [
@@ -313,7 +313,7 @@ const remainingIntentSections = {
   "gravel-calculator": [
     [
       "How many cubic yards in a ton of rock?",
-      "Divide one short ton by the supplier's loose bulk density in short tons per cubic yard. At 1.4 short tons/yd³, one ton occupies about 0.714 yd³. For #57 stone, crush and run or decomposed granite, enter actual density rather than assuming one universal value. Driveway installation costs also need excavation, delivery and labor quotes."
+      "Divide one short ton by the supplier's loose bulk density in short tons per cubic yard. At 1.4 short tons/yd³, one ton occupies about 0.714 yd³. For #57 stone, crush and run or decomposed granite, enter actual density rather than assuming one universal value. Driveway installation mode adds entered site preparation, delivery, labor and other charges to the selected rounded material order."
     ]
   ],
   "concrete-slab-calculator": [
@@ -329,7 +329,7 @@ const remainingIntentSections = {
   "fence-cost-calculator": [
     [
       "Cost to replace a fence and gate options",
-      "Enter independent panel-style runs excluding gate openings; add replacement labor and removal rates separately. This is not a chain-link roll or concrete fence specification. For a deer fence with vehicle gates, the generic panel model may not match the product system."
+      "Enter independent panel-style runs excluding gate openings; add replacement labor and removal rates separately. For chain link, use the separate mesh mode; concrete fence design is not covered. For a deer fence with vehicle gates, the generic panel model may not match the product system."
     ]
   ],
   "deck-cost-calculator": [
@@ -597,3 +597,7 @@ intentSections["drop-ceiling-calculator"].push(["Drop ceiling cost and T-bar gri
 
 intentSections["trim-calculator"].push(["Baseboard installation cost per linear foot","Select Installation budget and enter measured baseboard or casing length. For 50 ft, a 10% material allowance, $2/ft material and $2/ft labor, the estimate is $210 before separate charges. Material allowance does not increase labor. This budget is not a stock purchase plan."]);
 intentSections["sod-calculator"].push(["How many pieces and square feet are in a pallet of sod?","Use the actual supplier label. If a pallet covers 450 ft² and contains 150 pieces, the average labeled area is 3 ft² per piece. Enter both values; the calculator reports the piece count in whole ordered packages. Roll and pallet sizes vary by supplier."]);
+
+intentSections["gravel-calculator"].push(["Gravel driveway cost example","For a 12 × 20 ft driveway at 3 in compacted depth, the compacted volume is about 2.22 yd³. With entered loose ratio 1.2 and density 1.5 short tons/yd³, the unrounded order is 4 short tons. At $50/ton, $2/ft² labor, $1/ft² preparation and $80 delivery, the illustrative total is $1,000 before other costs. Enter each layer as a separate calculation if products or density differ."]); 
+intentSections["fence-cost-calculator"].push(["Chain link fence calculator: fabric, posts and rails","For a single 100 ft straight mesh run, enter a user-selected 10 ft spacing, 50 ft usable fabric roll length and 10 ft effective top rail length. The estimate is two rolls, nine intermediate line posts, two terminal posts and ten rail pieces. Enter gate-excluded runs separately and any extra posts, gate prices and fitting/concrete allowance. Shared corners are not deduplicated. Verify actual system spacing, connections and fittings before purchase."]);
+methodReferences["fence-cost-calculator"]=[...(methodReferences["fence-cost-calculator"]||[]),["The Home Depot — How to install a chain link fence","https://www.homedepot.com/content/c/ah/how-to-install-a-chain-link-fence/9ba683603be9fa5395fab90a8b4786a","Component terminology and product installation context; not a certification of this estimate."]];
