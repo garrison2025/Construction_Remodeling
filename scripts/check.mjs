@@ -23,3 +23,5 @@ assert.equal(referenceCases.length,47);for(let c of referenceCases){let t=catalo
 for(let [slug,count] of [['linear-feet-calculator',1],['home-addition-cost-calculator',1],['carpet-installation-cost-calculator',3]]){let html=await readFile('dist/'+slug+'/index.html','utf8');assert.ok(html.includes('class="reading method-references"'));assert.equal((html.match(/<section class="reading method-references">[\s\S]*?<\/section>/)?.[0].match(/href="https:\/\//g)||[]).length,count)}console.log('Five scoped measurement and planning references verified.');
 
 for(const t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8');assert.ok(html.includes('class="reading intent-guide"'),t.slug)}console.log('All 33 calculator pages contain intent-specific content.');
+
+for(let p of ['about','contact','methodology','terms','privacy','diagrams','measurement','cost-estimators','interior','exterior','insulation','landscaping']){let html=await readFile('dist/'+p+'/index.html','utf8');assert.ok(!html.includes('src="/assets/app.mjs"'),p);assert.ok(html.includes('href="/assets/favicon.svg"'),p)}console.log('12 static pages do not load calculator JavaScript.');

@@ -1,0 +1,7 @@
+# Release runbook — V3.5
+
+Status: preview only. No domain purchase or indexing activation has been authorized. Keep production runtime dependency-free. The release build uses SITE_INDEXING=enabled and SITE_CANONICAL_ORIGIN=https://your-confirmed-domain; use production environment only. Confirm Cloudflare production branch main, build command npm run build, output dist, Node 22. Keep preview environment noindex. In release output, host-specific X-Robots-Tag rules protect Pages aliases from indexing. This is not a redirect. Configure permanent path/query-preserving pages.dev and www redirects in Cloudflare after the custom domain is active, not in a path-only _redirects file.
+
+Before changing origin, export existing projects; browser storage is per-origin. Verify the real operator's contact channel, public issue tracker visibility and privacy wording; do not fabricate legal details. Advertising/analytics are not part of this build. Reassess CSP, consent and privacy if they are added. Verify build-info.json revision, live HTTP statuses including a real 404, response headers, canonical and sitemap, then Search Console inspection. Keep project and diagram pages noindex. No claim of third-party professional certification, full US SERP validation or current market rates. If checks fail, set SITE_INDEXING=disabled and redeploy; restore previous Cloudflare deployment when necessary.
+
+Official references: https://developers.cloudflare.com/pages/configuration/headers/ and https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/ .
