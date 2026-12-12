@@ -351,7 +351,7 @@ const remainingIntentSections = {
   "trim-calculator": [
     [
       "Baseboard, door casing and window trim",
-      "Use room perimeter mode for continuous base molding. For door or window casing, measure each required finished cut separately and enter the explicit stock cut list. Include your own joint allowances. Installation labor and miter geometry are not calculated."
+      "Use room perimeter mode for continuous base molding. For door or window casing, measure each required finished cut separately and enter the explicit stock cut list. Include your own joint allowances. For an installation budget, select the measured-length mode and enter material and labor rates per linear foot. Miter geometry is not calculated."
     ]
   ],
   "insulation-calculator": [
@@ -431,7 +431,7 @@ const remainingIntentSections = {
   "interior-painting-cost-calculator": [
     [
       "Cost to paint a bedroom or ceiling",
-      "For a 12 × 10 ft bedroom with 8 ft walls, gross wall area is 352 ft² before openings. The optional ceiling adds 120 ft² if using the same products. For ceiling-only work, use the exterior paint tool as a flat-surface material estimate or obtain a separate labor quote; this room model includes walls."
+      "For a 12 × 10 ft bedroom with 8 ft walls, gross wall area is 352 ft² before openings. The optional ceiling adds 120 ft² if using the same products. For ceiling-only work, select Ceiling only; the tool uses room length × width and ignores wall height and opening deductions."
     ],
     [
       "Apartment and house repainting cost",
@@ -489,7 +489,7 @@ const remainingIntentSections = {
   "sod-calculator": [
     [
       "How many pieces of sod in a pallet?",
-      "Pallet square footage and piece counts vary. Enter the labeled roll or pallet coverage and calculate packages; the tool does not determine pieces per pallet without supplier data."
+      "Pallet square footage and piece counts vary. Enter the labeled roll or pallet coverage and calculate packages; enter the supplier's pieces per package to estimate the average area per piece and pieces in the rounded package order. Without supplier data, no piece count is assumed."
     ]
   ],
   "polymeric-sand-calculator": [
@@ -594,3 +594,6 @@ intentSections["soffit-fascia-calculator"].push(["Soffit and fascia material ord
 
 intentSections["deck-cost-calculator"].push(["Deck replacement and covered deck budget","Enter a rate that matches the complete installed scope or a material-only or labor-only scope, never add an included charge again. Enter demolition, disposal or a separately quoted cover as extra costs if excluded from the rates. Use net measured deck area and compare the three scenarios. The tool does not calculate structural lumber quantities or a roof design."]);
 intentSections["drop-ceiling-calculator"].push(["Drop ceiling cost and T-bar grid estimate","Tile mode estimates the rectangular panel layout. For the supported exact-bay system mode, enter actual tile, main beam, cross tee, wall molding and hanger assembly prices; the result provides a material budget. Other grid layouts, load capacity and installation labor require a separate quote or compatible system design."]);
+
+intentSections["trim-calculator"].push(["Baseboard installation cost per linear foot","Select Installation budget and enter measured baseboard or casing length. For 50 ft, a 10% material allowance, $2/ft material and $2/ft labor, the estimate is $210 before separate charges. Material allowance does not increase labor. This budget is not a stock purchase plan."]);
+intentSections["sod-calculator"].push(["How many pieces and square feet are in a pallet of sod?","Use the actual supplier label. If a pallet covers 450 ft² and contains 150 pieces, the average labeled area is 3 ft² per piece. Enter both values; the calculator reports the piece count in whole ordered packages. Roll and pallet sizes vary by supplier."]);
