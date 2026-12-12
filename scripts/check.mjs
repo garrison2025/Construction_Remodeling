@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {catalog} from '../src/engine.mjs';
 import {pageSEO} from '../src/seo.mjs';
 import {guides} from '../src/guides.mjs';
+import {methodReferences} from '../src/intent-content.mjs';
 import {diagramFor} from '../src/diagrams.mjs';
 import {referenceCases} from '../src/reference-cases.mjs';
 import {referenceDrawing} from '../src/reference-drawings.mjs';
@@ -32,3 +33,5 @@ for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8
 for(let t of catalog){let html=await readFile('dist/'+t.slug+'/index.html','utf8');assert.ok(html.includes('class="parameter-group"'),t.slug)}console.log('Task-first parameter groups verified for all 33 calculators.');
 
 let soffitHTML=await readFile('dist/soffit-fascia-calculator/index.html','utf8');assert.equal((soffitHTML.match(/class="cut-row"/g)||[]).length,8);console.log('Default soffit stock diagrams available before JavaScript.');
+
+for(const [slug,refs] of Object.entries(methodReferences)){const urls=refs.map(([,url])=>url);assert.equal(new Set(urls).size,urls.length,slug+' duplicate source URL');const html=await readFile('dist/'+slug+'/index.html','utf8');const section=html.match(/<section class="reading method-references">[\s\S]*?<\/section>/)?.[0];assert.ok(section,slug+' source section missing');assert.equal((section.match(/href="https:\/\//g)||[]).length,refs.length,slug+' rendered reference count');}console.log('All tool-level reference URLs unique and rendered.');

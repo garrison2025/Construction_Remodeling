@@ -517,7 +517,7 @@ Object.assign(methodReferences,{
     [
       "QUIKRETE — Concrete Mix 1101",
       "https://www.quikrete.com/productlines/concretemixpro.asp",
-      "Manufacturer product information and package sizes; use the actual product's yield."
+      "Manufacturer product information and package sizes; check the labeled mixed yield for the specific bag rather than assuming a universal yield from weight."
     ]
   ],
   "blown-in-insulation-calculator": [
@@ -611,3 +611,7 @@ intentSections["hardwood-flooring-calculator"].push(["Flooring end cuts and mate
 intentSections["metal-roofing-calculator"].push(["Metal roof panels for triangular and trapezoidal slopes","Enter the measured eave, parallel ridge length (zero for a triangle), true perpendicular slope-plane height, and ridge left offset. A 12 ft eave, 8 ft true slope height and centered triangular peak with 3 ft effective panel width produces four strips with maximum lengths of 4, 8, 8 and 4 ft. At an exact 1 in order increment with zero extra length, the order is 24 linear feet and 72 ft² of effective-width coverage, compared with 48 ft² of measured roof area. The difference is an effective-width estimate, not actual sheet waste. Verify panel profile, supplier sizing, trim and cuts; openings, end laps and offcut reuse are not modeled."]);
 
 intentSections["paver-calculator"].push(["Basket weave paver pattern and cutting allowance","Use actual face dimensions: basket weave requires long face = two short faces + one joint, for example 12 × 6 in at zero joint or 12.125 × 6 in with a 0.125 in joint. Adjacent two-piece square modules alternate direction. The optional cut pairing method combines two straight rectangular edge pieces of the same stock orientation if their cut lengths plus two saw kerfs fit. For a 23 × 12 in rectangle, 12 × 6 in pavers, zero joint and running bond, two edge pieces can share one stock paver when kerf permits. Confirm cut-face suitability, product installation and drainage separately; no irregular flagstone nesting."]);
+
+// V6.2 scoped sources: these support measurement conversion and product-specific planning, not certification.
+for(const slug of ['square-footage-calculator','cubic-yards-calculator','concrete-slab-calculator','mulch-calculator','gravel-calculator'])methodReferences[slug]=[...(methodReferences[slug]||[]),['NIST — Guide to the SI, Appendix B.9','https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9','Reference for area, volume and other measurement unit conversions. The estimator uses user-entered product specifications.']];
+for(const slug of ['deck-cost-calculator','garage-conversion-cost-calculator','interior-painting-cost-calculator','gutter-installation-cost-calculator'])methodReferences[slug]=[...(methodReferences[slug]||[]),['FTC — How To Avoid a Home Improvement Scam','https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam','Consumer guidance on comparing written scope and estimates; not a source of market prices.']];
