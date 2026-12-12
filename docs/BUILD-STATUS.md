@@ -23,3 +23,5 @@ Paver: internal joint width, rotated orientation, straight and half-pitch runnin
 
 ## V2.3 exterior takeoff
 Soffit supports separate measured edge records with explicit SKU, effective width, cut depth, stock length, channels and price, grouped only by identical specification; structured purchase lines stored with snapshots. Lap siding uses rectangular opening unions, deducts fully covered exposed course bands, retains partial-notch stock, splits remaining runs by stock and minimum piece length, and draws courses/openings. No structural fastening, staggered seam certification, ventilation assessment, fascia accessory package counts or project-wide pooled purchasing yet. Preview/indexing unchanged.
+
+Selected material-order workflow: user-selected current soffit snapshots contribute structured lines; matching explicit SKU/specification/price records sum conservatively, unnamed single-product records remain separate. Stale and invalid lines are excluded, with CSV export. No automatic stock pooling, purchase execution, duplicate scope inference or project-wide inventory lock.

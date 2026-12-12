@@ -88,7 +88,7 @@ function soffitTakeoff(v){
  for(let e of edges){let g=groups.get(e.sku);if(!g){g={sku:e.sku,width:e.width,stock:e.stock,price:e.price,pieces:[],area:0};groups.set(e.sku,g)}else if(g.width!==e.width||g.stock!==e.stock||g.price!==e.price)throw Error('The same SKU must have identical effective width, stock length and unit price.');
   let n=ceil(e.len*12/e.width);if(n<1||pieceCount+n>500)throw Error('Calculate at most 500 panel cuts per job.');pieceCount+=n;area+=e.len*e.depth;fascia+=e.len;channel+=e.len*e.channels;g.area+=e.len*e.depth;for(let i=0;i<n;i++)g.pieces.push(e.depth*12);
  }
- let cuts=[],materials=[];for(let g of groups.values()){let q=cutPlan(g.pieces,[{length:g.stock*12,price:g.price,count:null}],kerf);for(let bin of q.bins)cuts.push({...bin,sku:g.sku});materials.push({sku:g.sku,quantity:q.bins.length,unit:'panels',unitPrice:g.price,cost:q.cost,spec:g.width+' in effective width × '+g.stock+' ft stock',cuts:g.pieces.length,area:g.area})}
+ let cuts=[],materials=[];for(let g of groups.values()){let q=cutPlan(g.pieces,[{length:g.stock*12,price:g.price,count:null}],kerf);for(let bin of q.bins)cuts.push({...bin,sku:g.sku});materials.push({sku:g.sku,explicitSku:(v.edgeMode??'single')==='multi',quantity:q.bins.length,unit:'panels',unitPrice:g.price,cost:q.cost,spec:g.width+' in effective width × '+g.stock+' ft stock',cuts:g.pieces.length,area:g.area})}
  return {area,fascia,channel,pieceCount,cuts,materials,cost:materials.reduce((a,m)=>a+m.cost,0)};
 }
 function mergedIntervals(intervals){let result=[];for(let [a,b] of intervals.sort((p,q)=>p[0]-q[0]||p[1]-q[1])){let last=result.at(-1);if(last&&a<=last[1]+1e-9)last[1]=Math.max(last[1],b);else result.push([a,b])}return result}
