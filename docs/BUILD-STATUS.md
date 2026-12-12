@@ -74,3 +74,6 @@ V3.6 audit follow-up: live V3.5 matched expected revision; 53 route checks passe
 
 ## V3.7 release verification
 Public browser audit now reports initial layout shift distribution and worst routes explicitly. One-time .com RDAP shortlist check on the release-verification PR, with no registry purchases or registrar credentials. Registry 404 is only a candidate for registrar availability verification. No indexing activation, runtime changes or new scheduled jobs.
+
+## V4.0 professional takeoff upgrade
+Six priority tools gain board-foot and batch length/metric units, multi-shape areas and volumes, straight identical stair cuts, trade-by-trade addition budget and constrained standard ceiling system estimate. Pavers gain optional base/sand/edge procurement. Defaults and existing routes remain compatible. Exact-bay grid and individual stair piece assumptions are explicit; manufacturer verification remains required. Other roofing/siding/flooring accessory systems, arbitrary stair geometry, quote document layout and multi-tool transfer are not completed in this commit. No new runtime dependencies or index activation.

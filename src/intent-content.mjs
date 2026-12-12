@@ -266,7 +266,7 @@ const additions = {
     ],
     [
       "Can this estimate carpet for stairs?",
-      "No. Stair treads, risers, nosings, landings, pattern direction and installation details require separate measurement and a product-specific plan. The rectangular roll planner does not calculate stair carpet or a 13-step installation quote."
+      "Only identical straight closed-riser steps in the dedicated stair mode. Landings, winders, pattern direction and installation details require separate measurement and a product-specific plan. Use straight stairs mode for identical closed-riser steps only; the rectangular roll planner does not handle stairs."
     ],
     [
       "Average carpet installation price versus your estimate",
@@ -373,7 +373,7 @@ const remainingIntentSections = {
   "drop-ceiling-calculator": [
     [
       "Ceiling tile calculator versus a suspended ceiling grid calculator",
-      "Tile layout shows actual rectangular panel positions, full tiles and border cuts. A complete T-bar ceiling needs compatible main beams, cross tees, wall molding, hanger wires and manufacturer requirements. This tool does not size or order the suspension system."
+      "Tile layout shows actual rectangular panel positions, full tiles and border cuts. A complete T-bar ceiling needs compatible main beams, cross tees, wall molding, hanger wires and manufacturer requirements. The optional exact-bay system mode estimates selected grid components; other layouts and support design are not covered."
     ]
   ],
   "cubic-yards-calculator": [
@@ -577,3 +577,7 @@ Object.assign(methodReferences,{
     ]
   ]
 });
+
+for(const [slug,sections] of Object.entries({"linear-feet-calculator":[["Board foot calculator and batch linear footage","Board feet = actual thickness (in) × width (in) × length (in) × quantity ÷ 144. Metric lengths accept m, cm and mm. Batch rows use length | quantity; cut mode still uses explicit stock allocation."]],"square-footage-calculator":[["Area of a circle, triangle or combined room","Select a shape or enter independent add/subtract regions. A and C are parallel bases for trapezoids; B is perpendicular height. Circle A is diameter. L-shape subtracts a square corner. Do not overlap regions."]],"cubic-yards-calculator":[["Cubic yards for a circular or irregular area","Compute vertical-prism volume using measured plan area and depth. For independent areas with different depths, enter each shape and depth separately."]],"carpet-installation-cost-calculator":[["Straight stairs carpet calculator","Use identical closed-riser steps, entered nosing allowance and full roll-width rows of individually cut step pieces. Confirm seam method and pile direction with your installer; landings and winders are excluded."]],"home-addition-cost-calculator":[["Itemized home addition estimate by trade","Enter separate costs for site, foundation, enclosure, MEP, finishes, design, and extras. Apply overhead, tax and contingency once. Enter an equivalent contractor quote to compare absolute difference."]],"drop-ceiling-calculator":[["Standard suspended grid material estimate","The optional system mode covers exact rectangular edge-start 4-foot by 2-foot bays and 2×2 or 4×2 tile layouts. Count stock main beams, tees, wall molding and a hanger hardware allowance. Consult manufacturer instructions for installation, supports and load requirements."]],"paver-calculator":[["Paver base, bedding sand and edge restraint order","Enable the accessory scope to estimate loose base, bedding sand, label-based joint sand and measured edging. Use actual site and product specifications. Do not count the same materials again in separate saved estimates."]]})) intentSections[slug].push(...sections);
+
+methodReferences['drop-ceiling-calculator']=[['Armstrong residential drop ceiling installation instructions','https://www.armstrongceilings.com/content/dam/armstrongceilings/residential/installation/drop-ceiling-instructions-en.pdf','Manufacturer guidance for compatible system components; the site estimates quantities, not installation or support compliance.']];
