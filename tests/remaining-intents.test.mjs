@@ -10,7 +10,7 @@ test('ceiling-only excludes inactive wall measurements and reports unit cost',()
  assert.equal(val(q,'Wall area'),0);assert.equal(val(q,'Ceiling area'),120);assert.equal(val(q,'Total'),275);near(val(q,'Cost per painted square foot'),275/120);assert.ok(!visibleFields(q.t,q.v).includes('height'));assert.ok(!visibleFields(q.t,q.v).includes('open'));
 });
 test('trim budget separates measured labor from material allowance and creates no stock order',()=>{
- const q=run('trim-calculator',{trimMode:'budget',budgetLength:50,waste:10,trimMaterialRate:2,trimLaborRate:2,trimExtra:10});
+ const q=run('trim-calculator',{trimMode:'budget',stock:'',budgetLength:50,waste:10,trimMaterialRate:2,trimLaborRate:2,trimExtra:10});
  near(val(q,'Estimated total'),220);near(val(q,'Cost per measured foot'),4.4);assert.equal(q.r.materials,undefined);assert.equal(primaryResult(q.t,q.r,q.v).label,'Estimated total');assert.ok(visibleFields(q.t,q.v).includes('budgetLength'));assert.ok(!visibleFields(q.t,q.v).includes('stock'));
 });
 test('sod pieces use actual labeled package count and do not change procurement',()=>{
