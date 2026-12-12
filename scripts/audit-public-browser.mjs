@@ -1,0 +1,41 @@
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {pageSEO} from '../src/seo.mjs';
+import {catalog} from '../src/engine.mjs';
+const origin='https://construction-remodeling.pages.dev';
+const expected=process.env.EXPECTED_PUBLIC_SHA||null;
+let build=null,buildError=null;
+try{let r=await fetch(origin+'/build-info.json',{signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-store'});if(r.ok)build=await r.json();else buildError='HTTP '+r.status}catch(e){buildError=e.message}
+const paths=Object.keys(pageSEO),tools=new Set(catalog.map(t=>'/'+t.slug+'/'));
+const results=[],failures=[];
+let browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+await mkdir('public-audit',{recursive:true});
+async function inspect(path,width){
+ const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1});
+ const page=await context.newPage();let errors=[],external=[],failed=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|Refused to/i.test(m.text()))errors.push(m.text())});
+ page.on('request',q=>{if(!q.url().startsWith(origin+'/')&&!q.url().startsWith('data:'))external.push(q.url())});
+ page.on('requestfailed',q=>failed.push({url:q.url(),error:q.failure()?.errorText}));
+ let r={path,width};
+ try{
+  await page.addInitScript(()=>{window.__auditPerf={lcp:null,cls:0};try{new PerformanceObserver(list=>{for(let e of list.getEntries())window.__auditPerf.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(list=>{for(let e of list.getEntries())if(!e.hadRecentInput)window.__auditPerf.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}});
+  let res=await page.goto(origin+path,{waitUntil:'load',timeout:20000});r.status=res.status();r.finalUrl=page.url();r.headers={robots:res.headers()['x-robots-tag']||null,csp:!!res.headers()['content-security-policy'],nosniff:res.headers()['x-content-type-options']||null};
+  if(tools.has(path))await page.locator('.result-main').waitFor({timeout:5000});
+  await page.waitForTimeout(250);
+  Object.assign(r,await page.evaluate(()=>{let n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource');return {title:document.title,h1:document.querySelectorAll('h1').length,lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth>innerWidth+1,metaRobots:document.querySelector('meta[name=robots]')?.content||null,calculatorErrors:document.querySelectorAll('#results .error').length,ttfbMs:Math.round(n.responseStart),loadMs:Math.round(n.loadEventEnd),lcpMs:window.__auditPerf.lcp===null?null:Math.round(window.__auditPerf.lcp),observedCls:window.__auditPerf.cls,transferredBytes:n.transferSize+resources.reduce((s,e)=>s+e.transferSize,0),resources:resources.length}}));
+  if(['/', '/linear-feet-calculator/', '/project/'].includes(path))await page.screenshot({path:'public-audit/'+(path==='/'?'home':path.split('/')[1])+'-'+width+'.png'});
+ }catch(e){r.error=e.message}
+ r.pageErrors=errors;r.externalRequests=external;r.failedRequests=failed;
+ r.ok=!r.error&&r.status===200&&r.finalUrl===origin+path&&r.h1===1&&r.lang==='en'&&!r.overflow&&!r.calculatorErrors&&!!r.headers?.csp&&r.headers?.nosniff==='nosniff'&&/noindex/i.test(r.headers?.robots||'')&&/noindex/i.test(r.metaRobots||'')&&!errors.length&&!external.length&&!failed.length;
+ if(!r.ok)failures.push({path,width,error:r.error||'Inspect route assertions'});
+ results.push(r);await context.close();
+}
+try{
+ // Two workers bound concurrent traffic; fresh contexts prevent cached transfers from contaminating measurements.
+ const jobs=[...paths.map(path=>[path,390]),...['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].map(path=>[path,1440])];
+ let cursor=0;await Promise.all(Array.from({length:2},async()=>{while(cursor<jobs.length){let [path,width]=jobs[cursor++];await inspect(path,width)}}));
+}finally{await browser.close()}
+let report={origin,expectedRevision:expected,build,buildError,revisionMatches:!!(expected&&build?.revision===expected),checks:results.length,passed:results.filter(r=>r.ok).length,failures,results,measurement:'Fresh Chromium contexts on GitHub runner; load + 250ms observation, unthrottled, not Lighthouse or field CWV.'};
+await writeFile('public-audit/report.json',JSON.stringify(report,null,2)+'\n');
+console.log('PUBLIC BROWSER SUMMARY '+JSON.stringify({build,buildError,expected,revisionMatches:report.revisionMatches,checks:report.checks,passed:report.passed,failures,selected:results.filter(r=>['/','/linear-feet-calculator/','/home-addition-cost-calculator/','/carpet-installation-cost-calculator/','/concrete-slab-calculator/','/project/'].includes(r.path)).map(({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes})=>({path,width,ttfbMs,loadMs,lcpMs,observedCls,transferredBytes}))}));
