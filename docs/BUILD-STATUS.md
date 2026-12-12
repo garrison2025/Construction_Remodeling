@@ -69,3 +69,5 @@ Add release host-specific noindex for Pages aliases per Cloudflare documented UR
 
 ## V3.6 live delivery evidence
 Read-only public preview browser audit on pull request/manual CI: 47 mobile routes and six desktop routes, fresh browser contexts, version comparison against expected public commit, response headers, overflow, runtime errors and local-only requests. Lab navigation timing and observed layout shifts are diagnostic, not Lighthouse or field CWV. Reports and key screenshots retained for seven days. Network failure is reported rather than treated as proof of deployment or an unrelated build failure. No additional scheduled task, paid service or runtime dependency.
+
+V3.6 audit follow-up: live V3.5 matched expected revision; 53 route checks passed, 19 observations exceeded 0.1 initial cumulative layout shift and 15 exceeded 0.25. Addressed initial hiding of inactive inputs by sharing field visibility logic across build/runtime, render initial numeric results and stable project-stat placeholders. This is a source-level mitigation; live post-deploy CLS must be remeasured. No claim of CWV certification.
