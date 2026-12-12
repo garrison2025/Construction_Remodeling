@@ -517,7 +517,7 @@ Object.assign(methodReferences,{
     [
       "QUIKRETE — Concrete Mix 1101",
       "https://www.quikrete.com/productlines/concretemixpro.asp",
-      "Manufacturer product information and package sizes; use the actual product's yield."
+      "Manufacturer product information and package sizes; check the labeled mixed yield for the specific bag rather than assuming a universal yield from weight."
     ]
   ],
   "blown-in-insulation-calculator": [
@@ -614,5 +614,4 @@ intentSections["paver-calculator"].push(["Basket weave paver pattern and cutting
 
 // V6.2 scoped sources: these support measurement conversion and product-specific planning, not certification.
 for(const slug of ['square-footage-calculator','cubic-yards-calculator','concrete-slab-calculator','mulch-calculator','gravel-calculator'])methodReferences[slug]=[...(methodReferences[slug]||[]),['NIST — Guide to the SI, Appendix B.9','https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9','Reference for area, volume and other measurement unit conversions. The estimator uses user-entered product specifications.']];
-methodReferences['concrete-slab-calculator'].push(['QUIKRETE — Concrete Mix No. 1101','https://www.quikrete.com/productlines/concretemixpro.asp','Example product and manufacturer data; check the labeled mixed yield for the specific bag, rather than assuming a universal yield from weight.']);
 for(const slug of ['deck-cost-calculator','garage-conversion-cost-calculator','interior-painting-cost-calculator','gutter-installation-cost-calculator'])methodReferences[slug]=[...(methodReferences[slug]||[]),['FTC — How To Avoid a Home Improvement Scam','https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam','Consumer guidance on comparing written scope and estimates; not a source of market prices.']];
