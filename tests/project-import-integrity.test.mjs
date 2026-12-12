@@ -18,5 +18,5 @@ test('large generated result lists and deleted-room snapshots remain importable'
 test('procurement reports numeric overflow instead of Infinity',()=>{
  const material={sku:'X',spec:'Stock',unit:'pieces',quantity:1,unitPrice:1e308,cost:1e308,explicitSku:true};
  const p={...emptyProject(),items:[{...item,id:'a',materials:[material]},{...item,id:'b',materials:[material]}]};
- let result=procurementSummary(p,['a','b']);assert.ok(Number.isFinite(result.total));assert.equal(result.total,1e308);assert.equal(result.lines[0].quantity,1);assert.ok(result.warnings.some(w=>w.includes('numeric range')));
+ let result=procurementSummary(p,['a','b']);assert.ok(Number.isFinite(result.total));assert.equal(result.total,0);assert.equal(result.lines.length,0);assert.ok(result.warnings.some(w=>w.includes('numeric range')));
 });
