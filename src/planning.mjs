@@ -1,0 +1,33 @@
+import {roomGeometry,roomValues,isStale} from './project.mjs';
+import {catalog} from './engine.mjs';
+// Model precisely the engine's edge-start, zero-joint grid; no reuse or alternate patterns.
+export function gridCells(d,inputs,slug,limit=1000){
+ if(d.type!=='grid')return null;
+ const a=slug==='paver-calculator'?Number(inputs.pl)/12:Number(inputs.tl);
+ const b=slug==='paver-calculator'?Number(inputs.pw)/12:Number(inputs.tw);
+ const {x,y,length,width}=d;
+ if(![a,b,length,width].every(Number.isFinite)||a<=0||b<=0||length<0||width<0||!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||x<0||y<0)throw Error('Invalid grid geometry');
+ if(x*y>limit)return {cells:null,columns:x,rows:y};
+ let cells=[];for(let j=0;j<y;j++)for(let i=0;i<x;i++){let l=Math.max(0,Math.min(a,length-i*a)),w=Math.max(0,Math.min(b,width-j*b));cells.push({x:i*a,y:j*b,l,w,edge:l<a-1e-9||w<b-1e-9})}
+ return {cells,columns:x,rows:y};
+}
+export function budgetVisual(rows){
+ let lookup=l=>rows.find(r=>r.label===l&&r.unit==='USD')?.value;
+ let low=lookup('Low estimate'),mid=lookup('Mid estimate'),high=lookup('High estimate');
+ if([low,mid,high].every(Number.isFinite)&&low>=0&&low<=mid&&mid<=high)return {type:'range',rows:[{label:'Low',value:low},{label:'Mid',value:mid},{label:'High',value:high}]};
+ return null;
+}
+export function projectTotals(project){
+ let totals={rooms:project.rooms.length,floor:0,wall:0,trim:0,stale:0,calculations:project.items.length};
+ for(let room of project.rooms){let g=roomGeometry(room);totals.floor+=g.floorArea;totals.wall+=g.netWallArea;totals.trim+=g.netTrim}
+ for(let item of project.items)if(isStale(item,project.rooms))totals.stale++;
+ return totals;
+}
+export function recalculateSnapshot(item,rooms){
+ let room=rooms.find(r=>r.id===item.roomId),tool=catalog.find(t=>t.slug===item.tool);
+ if(!room||!tool||!item.inputs||typeof item.inputs!=='object'||Array.isArray(item.inputs))throw Error('This snapshot cannot be recalculated. Open the calculator instead.');
+ let geometry=roomValues(item.tool,room,item.inputs.mode);if(!geometry)throw Error('This calculation is not linked to room geometry.');
+ let inputs={...item.inputs,...geometry},result=tool.run(inputs);
+ if(!result.rows.length||result.rows.some(r=>!Number.isFinite(r.value)||r.value<0))throw Error('Recalculation produced invalid quantities.');
+ return {...item,inputs,rows:result.rows,cuts:result.cuts||null,roomRevision:room.revision,updated:new Date().toISOString()};
+}
