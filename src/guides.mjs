@@ -129,7 +129,7 @@ export const guides = {
   ],
   "metal-roofing-calculator": [
     "Measure the slope and effective panel width",
-    "Use the actual sloped length, not horizontal run, and the effective cover width after laps. Round panel count per rectangular plane. Distinct lengths and prices stay separate.",
+    "Use the actual sloped length, not horizontal run, and the effective cover width after laps. Round panel count per rectangular plane. For measured triangular and trapezoidal planes, select shaped mode to calculate maximum strip lengths and group orders by length. Distinct lengths and prices stay separate.",
     "A 24 ft eave at 36 in effective panel width needs eight full-length panels for that slope.",
     "Can panels be joined end to end?",
     "The panel model assumes full-length panels. Optional accessory mode estimates separately measured ridge and flashing quantities from entered coverage; end laps, opening cuts and structural suitability are not designed.",
