@@ -40,3 +40,5 @@ Siding, lap siding, pavers, ceiling tiles and light fixtures emit structured pur
 
 ## V2.7 SEO foundation
 The V1.6 page registry is now implemented as 47 route metadata records, with source primary keyword and per-route research candidate counts totaling 639. Some titles deliberately narrow scope to implemented features. Build writes unique page titles, current tool descriptions and Open Graph text. Home H1 describes the actual site. Counts are research allocation, not proof of live SERP approval or keyword ranking. Full keyword rows remain in the V1.6 research export; no keyword stuffing. No domain/canonical/sitemap selection and all pages still noindex until release. Project/diagrams retain planned noindex policy.
+
+A separate pull-request/manual CI browser job serves the actual dist over loopback HTTP with generated security headers and tests Chromium layouts, real IndexedDB persistence, room revision recalculation, cross-tab reads and order CSV. Playwright is a pinned temporary CI-only package, not a production dependency. Monthly scheduled CI remains the existing lightweight numeric/build check. Hosted Cloudflare verification remains separate.
