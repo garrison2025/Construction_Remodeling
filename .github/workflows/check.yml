@@ -66,3 +66,24 @@ jobs:
           name: public-browser-audit
           path: public-audit
           retention-days: 7
+
+  cross-browser-diagnostic:
+    if: github.head_ref == 'v6-4-workspace-privacy-accessibility' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: npx playwright install --with-deps firefox webkit
+      - run: npm run build
+      - run: node scripts/cross-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-browser-review
+          path: cross-browser-review
+          retention-days: 7
