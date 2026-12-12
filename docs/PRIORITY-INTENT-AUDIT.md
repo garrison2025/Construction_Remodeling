@@ -18,3 +18,35 @@ Reopened original V1.6 research CSV, reviewed every keyword string in these grou
 | Deck | 21 | 10 | Existing user-entered rate ranges and extras cover budget estimates; clarify replacement and covered-deck scope. No structural lumber takeoff or market average claims. |
 | Drop ceiling | 11 | 9 | Existing tile layout and constrained exact-bay grid component quantities; clarify priced material scope. Other grid layouts remain unsupported. |
 Batch: 99 candidates, 65 numerical qualifiers. Cumulative nine route groups: 440 candidates, 258 qualifiers. Remaining: 199 candidates, 74 qualifiers. New installed modes retain material-only default and exclude service costs from material orders. New regression tests pending CI at submission. No raw research export committed, no live SERP approval, no indexing activation.
+
+## V5.2 third batch: all 199 remaining candidate rows
+Reopened private V1.6 CSV and compared every remaining keyword string by route with current calculator modes and fields. This is a desk grouped intent review, not live SERP or exact phrase verification. Counts below come from original route allocation.
+| Route | Candidate rows | Numeric gate yes | Feature fit / remaining limitation |
+|---|---:|---:|---|
+| Exterior paint | 29 | 3 | Surface area, coats, labeled coverage, containers, entered labor. House floor area alone does not determine exterior surface area. |
+| Concrete slab | 18 | 0 | Labeled bag yield and cubic-yard conversion; bag weight alone cannot determine mixed yield. |
+| Gravel | 15 | 1 | Depth, compaction, supplier density and purchase basis. Driveway installation cost remains partial; no excavation/labor quote. |
+| Cubic yards | 13 | 0 | Volume, shape, multi-region and known-area modes. |
+| Interior paint | 13 | 9 | Added independent ceiling-only calculation and unit cost; floor area alone insufficient for walls. |
+| Trim | 12 | 1 | Added measured-length installation budget; casing cuts supported separately; no miter geometry. |
+| Square footage | 12 | 2 | Multi-shape, region and area conversion; measured wall dimensions must be entered, not inferred. |
+| Recessed lighting | 9 | 4 | Grid spacing and preliminary lumen method; no photometric or electrical certification. |
+| Gutter | 8 | 4 | Measured installed rates, downspouts, removal and extras; no hydraulic sizing. |
+| Insulation | 7 | 6 | Batt/roll/board package coverage; no thermal design. |
+| Hardwood | 6 | 5 | Fixed plank layout and package coverage; random-length nesting unsupported. |
+| Metal roofing | 6 | 6 | Full-length rectangular panels and entered accessories; complex roof geometry unsupported. |
+| Mulch | 6 | 0 | Measured depth and labeled bag/bulk ordering. |
+| Gable | 6 | 4 | Triangular face and measured deductions. |
+| Fence | 5 | 4 | Independent section/post/gate estimates; specialized chain-link, concrete and deer-fence systems not fully supported. |
+| Grout | 5 | 4 | Repeating rectangular joint volume and labeled yield. |
+| Sod | 5 | 5 | Added labeled pieces-per-package conversion; no universal roll/pallet size. |
+| Polymeric sand | 5 | 1 | Actual labeled joint coverage. |
+| Paver | 4 | 1 | Rectangular layout and optional measured accessories; irregular flagstone geometry unsupported. |
+| Lap siding | 3 | 3 | Rectangular courses and openings, selected accessory takeoff. |
+| Countertop | 3 | 3 | Measured gross/net billing and edge charges; no slab nesting. |
+| Garage conversion | 3 | 2 | User-entered cost scenarios, not local current quotes. |
+| Shingles | 3 | 3 | Measured/projected area and slope factor; complex details require actual measurements. |
+| Laminate | 2 | 2 | Package coverage and fixed plank layout; no offcut nesting. |
+| Home | 1 | 1 | Category directory matches generic builder calculator navigation. |
+| Batch total | 199 | 74 | Grouped desk review completed; several specialized or live-price intents only partially supported. |
+Cumulative allocation reviewed: 639/639 candidates and 332/332 numeric qualifiers, all 34 candidate-bearing routes. No claim that each keyword is completely satisfied, independently professionally verified, indexed or ranking. No raw keyword export committed. New regression tests and browser verification pending CI at submission. Keep original 290 non-target/held rows excluded from automatic expansion. Prioritize actual deficiencies, not new synonym pages.
