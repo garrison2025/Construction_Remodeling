@@ -17,3 +17,6 @@ Owner accepted recommended direction (Architectural Studio main visual, engineer
 
 ## V2.1 planning visuals
 Accurate straight edge-start layout cell sizes for pavers and drop ceilings, range comparison for estimates with low/mid/high results, shared project measurement summary, selected room footprint and explicit recalculation of stale room-linked snapshots. No alternate patterns, joint spacing, material pooling, automatic recalculation or combined project cost claim. Existing numeric engine and project database schema remain unchanged.
+
+## V2.2 rectangular material layouts
+Paver: internal joint width, rotated orientation, straight and half-pitch running bond, purchase-cost estimate and geometry shared by counts and SVG. Ceiling: edge-start or equal balanced borders, full/partial tile counts. Draw up to 1,000 positions; calculate up to 1,000,000. No offcut reuse, minimum border cut constraints, herringbone, perimeter gap or structural ceiling grid design. Prices are examples, not current product quotes. No route/index changes.
