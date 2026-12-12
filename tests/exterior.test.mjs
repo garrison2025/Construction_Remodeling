@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog} from '../src/engine.mjs';
+const run=(slug,patch)=>{let t=catalog.find(x=>x.slug===slug),v={...Object.fromEntries(t.fields.map(f=>[f.id,f.value])),...patch};let r=t.run(v);return {r,value:l=>r.rows.find(x=>x.label===l)?.value}};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' vs '+b);
+test('separate soffit SKUs cannot pool cuts',()=>{let q=run('soffit-fascia-calculator',{edgeMode:'multi',edgeSpecs:'A|20|2|12|12|1|12;B|12|3|12|12|1|15',kerf:.125});assert.equal(q.value('Soffit area'),76);assert.equal(q.value('Panel cut pieces'),32);assert.equal(q.value('Stock panels'),8);assert.equal(q.value('Specified channel length'),32);assert.equal(q.value('Panel cost'),108);assert.deepEqual(q.r.materials.map(m=>m.quantity),[4,4]);for(let b of q.r.cuts)near(b.left+b.cuts.reduce((a,p)=>a+p+b.kerf,0),b.length)});
+test('same SKU allows allocation across edges',()=>{let q=run('soffit-fascia-calculator',{edgeMode:'multi',edgeSpecs:'A|1|2|12|12|1|12;A|1|3|12|12|1|12',kerf:0});assert.equal(q.value('Stock panels'),1);assert.equal(q.r.materials.length,1)});
+test('SKU with inconsistent specs rejected',()=>assert.throws(()=>run('soffit-fascia-calculator',{edgeMode:'multi',edgeSpecs:'A|1|2|12|12|1|12;A|1|3|8|12|1|12'})));
+test('soffit cut exceeding stock rejected',()=>assert.throws(()=>run('soffit-fascia-calculator',{edgeMode:'multi',edgeSpecs:'A|1|13|12|12|1|12'})));
+test('siding full-band door deduction',()=>{let q=run('lap-siding-calculator',{l:10,w:8,exposure:12,stock:12,kerf:0,openings:'3|0|4|6'});assert.equal(q.value('Courses'),8);assert.equal(q.value('Gross wall area'),80);assert.equal(q.value('Opening union area'),24);assert.equal(q.value('Net wall area'),56);assert.equal(q.value('Reserved board length'),56);assert.equal(q.value('Cut pieces'),14);assert.equal(q.value('Courses requiring opening notches'),0)});
+test('partial height opening retains conservative material',()=>{let q=run('lap-siding-calculator',{l:10,w:2,exposure:12,stock:12,kerf:0,openings:'2|0.5|4|1'});assert.equal(q.value('Opening union area'),4);assert.equal(q.value('Reserved board length'),20);assert.equal(q.value('Courses requiring opening notches'),2)});
+test('overlap union and collectively covered course',()=>{let q=run('lap-siding-calculator',{l:10,w:2,exposure:12,stock:12,kerf:0,openings:'2|0|4|0.75;2|0.5|4|0.5'});assert.equal(q.value('Opening union area'),4);assert.equal(q.value('Reserved board length'),16);assert.equal(q.value('Courses requiring opening notches'),0)});
+test('minimum cut length rejects narrow residual run',()=>assert.throws(()=>run('lap-siding-calculator',{l:10,w:1,exposure:12,stock:12,openings:'0.5|0|8|1',minPiece:12})));
+test('equal segmentation avoids tiny terminal pieces',()=>{let q=run('lap-siding-calculator',{l:13,w:1,exposure:12,stock:12,kerf:.125,minPiece:36});assert.equal(q.value('Cut pieces'),2);for(let c of q.r.diagram.segments)near(c.l,6.5)});
+test('out of wall opening rejected',()=>assert.throws(()=>run('lap-siding-calculator',{l:10,w:2,openings:'9|0|2|1'})));
+test('fully open wall returns zero material',()=>{let q=run('lap-siding-calculator',{l:10,w:2,exposure:12,openings:'0|0|10|2'});assert.equal(q.value('Stock boards'),0);assert.equal(q.value('Net wall area'),0)});
